@@ -77,13 +77,13 @@ android {
     buildToolsVersion rootProject.ext.buildToolsVersion
     compileSdk rootProject.ext.compileSdkVersion
 
-    namespace "com.newcasualclientv2"
+    namespace "com.kerja.hariini.client"
     defaultConfig {
-        applicationId "com.newcasualclientv2"
+        applicationId "com.kerja.hariini.client"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 1
-        versionName "0.0001"
+        versionCode 10
+        versionName "0.0.0010"
     }
     signingConfigs {
         debug {

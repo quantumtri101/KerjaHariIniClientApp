@@ -1,4 +1,4 @@
-package com.newcasualclientv2
+package com.kerja.hariini.client
 
 import android.app.Application
 import com.facebook.react.PackageList

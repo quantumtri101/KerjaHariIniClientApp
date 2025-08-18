@@ -1,4 +1,4 @@
-package com.newcasualclientv2
+package com.kerja.hariini.client
 
 import com.facebook.react.ReactActivity
 import com.facebook.react.ReactActivityDelegate
