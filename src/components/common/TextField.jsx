@@ -38,6 +38,7 @@ const TextField = forwardRef(({
 
 
   const [focus, setFocus] = useState(false)
+  const [showPicker, setShowPicker] = useState(false)
   // const [value, setValue] = useState('')
   const [visibility, setVisibility] = useState(false)
   const [pickerState, setPickerState] = useState(preSelected == null ? null : preSelected)
@@ -59,8 +60,9 @@ const TextField = forwardRef(({
 	// }, [pickerState,])
 
   function open() {
-    pickerRef.current.focus();
+    // pickerRef.current.focus();
     setFocus(true)
+    setShowPicker(true)
   }
 
   function onPickerValueChange(itemValue) {
@@ -71,6 +73,12 @@ const TextField = forwardRef(({
     obj.map((key, value) => setPickerStateLabel(key['name']))
 
 		value(itemValue)
+  }
+
+  function onOptionClicked(selected){
+    setPickerState(selected.id)
+    setPickerStateLabel(selected.name)
+    setShowPicker(false)
   }
 
   function close() {
@@ -117,7 +125,14 @@ const TextField = forwardRef(({
           <TouchableNativeFeedback onPress={open}>
             <Text style={[styles.pickerText, { color: pickerState == null ?  COLORS.gray : 'black' }]}>{pickerStateLabel == null || pickerStateLabel == 0 ? placeholder : pickerStateLabel}</Text>
           </TouchableNativeFeedback>
-          <Picker
+          <PickerModal
+            isModal={showPicker}
+            title={label}
+            value={{ id: pickerState, name: pickerStateLabel, }}
+            arr_option={pickerData}
+            onModalClosed={() => setShowPicker(false)}
+            onOptionClicked={(selected) => onOptionClicked(selected)}/>
+          {/* <Picker
             ref={pickerRef}
             selectedValue={pickerState}
             onValueChange={(itemValue) => onPickerValueChange(itemValue)}
@@ -129,7 +144,7 @@ const TextField = forwardRef(({
             {pickerData?.map((item, index) => (
               <Picker.Item label={item.name} value={item.id} key={index} />
             ))}
-          </Picker>
+          </Picker> */}
         </View>
         :
         <View style={[

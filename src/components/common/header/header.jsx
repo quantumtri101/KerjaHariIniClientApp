@@ -28,13 +28,13 @@ const Header = ({ withNotif, noInsets, title, backButton, onBackPress, rightIcon
       style,
     ]}>
       {backButton &&
-        <View style={styles.backButton}>
-          <TouchableNativeFeedback onPress={() => onBackPress != null ? onBackPress() : navigation.goBack()} style={{}}>
+        <TouchableNativeFeedback onPress={() => onBackPress != null ? onBackPress() : navigation.goBack()} style={{}}>
+          <View style={styles.backButton}>
             {/* <View style={styles.backButton}> */}
               <MaterialCommunityIcons name={'chevron-left'} size={16} style={{ color: COLORS.black_12, }}/>
             {/* </View> */}
-          </TouchableNativeFeedback>
-        </View>
+          </View>
+        </TouchableNativeFeedback>
       }
 			<View style={{ flex: 1, }}>
       	{

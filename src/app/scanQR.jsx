@@ -61,14 +61,8 @@ export default function ScanQR(props) {
 		}
 	})
 
-  useEffect(async () => {
-		const status = await Camera.getCameraPermissionStatus();
-		if(status != 'authorized'){
-			const permission = await Camera.requestCameraPermission();
-		}
-
-		Geolocation.requestAuthorization()
-		Geolocation.getCurrentPosition(info => setLocation(info))
+  useEffect(() => {
+		initPermission()
   }, []);
 
   useEffect(() => {
@@ -84,6 +78,16 @@ export default function ScanQR(props) {
 			setModalVisible(true)
 		}
 	}, [getJobs.data,])
+
+  async function initPermission(){
+    const status = await Camera.getCameraPermissionStatus();
+		if(status != 'authorized'){
+			const permission = await Camera.requestCameraPermission();
+		}
+
+		Geolocation.requestAuthorization()
+		Geolocation.getCurrentPosition(info => setLocation(info))
+  }
 
 	function onModalSubmit(){
 		setModalVisible(false)

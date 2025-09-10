@@ -155,8 +155,6 @@ export default function OTPScreen(props) {
 			setPrev(props.route.params.prev)
 		AsyncStorage.setItem('lastAuthPage', 'OTPScreen')
 
-		sendVerification()
-
 		return () => {
 			AsyncStorage.removeItem('lastAuthPage')
 		}
@@ -164,6 +162,11 @@ export default function OTPScreen(props) {
 		// const subscriber = auth().onAuthStateChanged(onAuthStateChanged);
 		// return subscriber;
 	}, []);
+
+	useEffect(() => {
+		if(phoneNumber != '')
+			sendVerification()
+	}, [phoneNumber, ])
 
 	useEffect(() => {
 		// console.log("GetProfile Data ", getProfile.data);

@@ -43,7 +43,7 @@ export default function Maps(props) {
 
   const getJobs = useFetch('GET', 'jobs?id=' + props.route.params.params.qrID, {}, false)
 
-  useEffect(async () => {
+  useEffect(() => {
 		setTargetLocation({
 			latitude: parseFloat(props.route.params.params.companyLat),
 			longitude: parseFloat(props.route.params.params.companyLong),

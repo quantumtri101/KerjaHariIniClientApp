@@ -27,7 +27,7 @@ export default function SelfieKTP(props) {
   const [capturedPhoto, setCapturedPhoto] = useState(null);
   const cameraRef = useRef()
 
-  useEffect(async () => {
+  useEffect(() => {
     // (async () => {
     //   const { status } = await Camera.requestCameraPermissionsAsync();
     //   sethasCameraPermission(status);
@@ -38,14 +38,17 @@ export default function SelfieKTP(props) {
     //   setHasCameraPermission(cameraPermission.status === "granted");
     //   setHasMediaLibraryPermission(mediaLibraryPermission.status === "granted");
     // })();
+    initPermission()
+  }, []);
 
-		const status = await Camera.getCameraPermissionStatus();
+  async function initPermission(){
+    const status = await Camera.getCameraPermissionStatus();
 		if(status != 'authorized'){
 			const permission = await Camera.requestCameraPermission();
 		}
 
 		AsyncStorage.setItem('lastResumePage', 'SelfieKTP')
-  }, []);
+  }
 
   const handleCapture = async () => {
     if (cameraRef.current) {

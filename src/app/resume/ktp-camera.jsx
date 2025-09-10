@@ -24,7 +24,7 @@ export default function CameraScreen(props) {
   const [capturedPhoto, setCapturedPhoto] = useState(null);
   const cameraRef = useRef()
 
-  useEffect(async () => {
+  useEffect(() => {
     // (async () => {
     //   const { status } = await Camera.requestCameraPermissionsAsync();
     //   setHasCameraPermission(status);
@@ -37,13 +37,17 @@ export default function CameraScreen(props) {
     // })();
 
 
-		const status = await Camera.getCameraPermissionStatus();
+		initPermission()
+  }, []);
+
+  async function initPermission(){
+    const status = await Camera.getCameraPermissionStatus();
 		if(status != 'authorized'){
 			const permission = await Camera.requestCameraPermission();
 		}
 
 		AsyncStorage.setItem('lastResumePage', 'KTPCamera')
-  }, []);
+  }
 
   const handleCapture = async () => {
     if (cameraRef.current) {
