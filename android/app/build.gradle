@@ -82,8 +82,8 @@ android {
         applicationId "com.kerja.hariini.client"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 14
-        versionName "0.0.0014"
+        versionCode 15
+        versionName "0.0.0015"
     }
     signingConfigs {
         debug {
