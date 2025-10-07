@@ -1,11 +1,8 @@
 import { ActivityIndicator, ScrollView, StyleSheet, Text, ToastAndroid, View } from 'react-native'
 import React, { useEffect, useRef, useState } from 'react'
-// import { Stack, useLocalSearchParams, useRouter } from 'expo-router'
 import Header from '../../components/common/header/header'
-import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { COLORS, FONTSTYLES, SIZES } from '../../constants'
 import { Button, FieldPicker, TextField, HeaderResume, } from '../../components'
-import { Picker } from '@react-native-picker/picker'
 import AsyncStorage from '@react-native-async-storage/async-storage'
 import useFetch from '../../hook/useFetch'
 
@@ -17,8 +14,6 @@ const statusData = [
 ]
 
 export default function Informasi02(props) {
-  // const router = useRouter()
-  // const { reviewResume, editResume } = useLocalSearchParams()
   const getEducation = useFetch("GET", "education/all", {})
   const getBank = useFetch("GET", "bank/all", {})
   const getResume = useFetch("GET", "resume", {}, false)
@@ -55,28 +50,6 @@ export default function Informasi02(props) {
     "bank_id": bank_id,
     "education_id": education
   }, false)
-
-  // const checkHeight = () => {
-  //   if (height == 0) {
-  //     ToastAndroid.show('Tidak boleh kosong', ToastAndroid.SHORT)
-  //     setHeightError(true)
-  //     return true
-  //   } else {
-  //     setHeightError(false)
-  //     return false
-  //   }
-  // }
-
-  // const checkWeight = () => {
-  //   if (weight == 0) {
-  //     ToastAndroid.show('Tidak boleh kosong', ToastAndroid.SHORT)
-  //     setWeightError(true)
-  //     return true
-  //   } else {
-  //     setWeightError(false)
-  //     return false
-  //   }
-  // }
 
 	useEffect(() => {
 		if(props.route.params.editResume)
@@ -128,7 +101,6 @@ export default function Informasi02(props) {
 
       if (props.route.params.reviewResume) {
 				props.navigation.navigate('Resume', {screen : 'Review', params: {}, })
-        // router.replace('/resume/review')
       }
 			else if (props.route.params.editResume){
 				postResume.setFetchBody({
@@ -146,7 +118,6 @@ export default function Informasi02(props) {
       }
 			else {
 				props.navigation.navigate('Resume', {screen : 'PengalamanKerja', params: {}, })
-        // router.push('/resume/pengalamanKerja')
       }
     }
   }
@@ -185,9 +156,6 @@ export default function Informasi02(props) {
   }, [id_number, ])
 
   useEffect(() => {
-    // console.log('Edu', getResume.data.data?.bank.id)
-    // let getHeight = getResume.data.data?.height.toString()
-
 		if(getResume.data.status != null){
 			var temp = {}
 			for(let status of statusData){
@@ -218,20 +186,10 @@ export default function Informasi02(props) {
 		}
 		else
 			console.log(postResume.data.message)
-			// router.replace('resume/review?editResume=true&refresh=true')
   }, [postResume.data])
-  // useEffect(() => {
-  //   console.log('EDucation', education)
-  //   console.log('EDucation', preSelectedLabelEducation)
-  // },[education, preSelectedLabelEducation])
 
   return (
     <View style={{ flex: 1, }}>
-      {/* <Stack.Screen
-        options={{
-          header: () => null
-        }}
-      /> */}
       <View style={{ backgroundColor: 'white' }}>
         <Header backButton title={props.route.params.editResume ? 'Edit Resume' : 'Pengisian Resume'} navigation={props.navigation}/>
       </View>
@@ -258,7 +216,6 @@ export default function Informasi02(props) {
             	/>
             	<View style={{ flexDirection: 'row', }}>
               	<TextField
-                	// useRef={heightRef}
                 	containerStyle={{ flex: 1, marginRight: SIZES.medium / 2, }}
                 	keyboardType={'numeric'}
                 	label={'Tinggi Badan'}
@@ -267,12 +224,8 @@ export default function Informasi02(props) {
                 	rightLabelText={'CM'}
                 	value={height}
                 	onChangeText={(v) => setHeight(v)}
-              	// error={heightError}
-              	// errorMessage={'Tidak Boleh Kosong'}
-              	// onBlur={() => checkHeight()}
               	/>
               	<TextField
-                	// useRef={weightRef}
                 	containerStyle={{ flex: 1, marginLeft: SIZES.medium / 2, }}
                 	keyboardType={'numeric'}
                 	label={'Berat Badan'}
@@ -281,9 +234,6 @@ export default function Informasi02(props) {
                 	rightLabelText={'KG'}
                 	value={weight}
                 	onChangeText={(v) => setWeight(v)}
-              	// error={weightError}
-              	// errorMessage={'Tidak Boleh Kosong'}
-              	// onBlur={() => checkWeight()}
               	/>
             	</View>
             	<TextField
@@ -334,7 +284,6 @@ export default function Informasi02(props) {
             	/>
             </ScrollView>
             <View style={{ padding: 16, backgroundColor: COLORS.white }}>
-              {/* <Button title={reviewResume ? 'Simpan' : 'Lanjut'} style={{ height: 30 }} onPress={() => {reviewResume ? router.back() : router.push('resume/pengalamanKerja') }} /> */}
               {
 								postResume.isLoading ?
                 	<ActivityIndicator size={'large'} color={COLORS.primary} />

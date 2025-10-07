@@ -1,11 +1,7 @@
 import React, { useState, useEffect, useRef} from 'react';
 import { StyleSheet, Text, View, Dimensions, TouchableNativeFeedback, TouchableOpacity, Image } from 'react-native';
-import RNFS from 'react-native-fs';
-// import { Camera, FlashMode } from 'expo-camera';
-// import { Stack, useRouter } from 'expo-router';
 import { Header, HeaderResume, } from '../../components'
 import { SIZES } from '../../constants';
-// import {MaterialIcons, MaterialCommunityIcons} from '@expo/vector-icons'
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 import image from '../../constants/image';
@@ -13,31 +9,16 @@ import { LocalSvg } from 'react-native-svg/css';
 import { png_frame_face, png_frame_ktp, png_frame_selfie, svg_frame_face, svg_frame_ktp } from '../../assets';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Camera, useCameraDevices, useCameraDevice, } from 'react-native-vision-camera';
-// import * as MediaLibrary from 'expo-media-library'
 
 
 export default function SelfieKTP(props) {
-  // const router = useRouter()
 	const device = useCameraDevice('front')
-  // const [hasCameraPermission, setHasCameraPermission] = useState(null);
-  // const [hasMediaLibraryPermission, setHasMediaLibraryPermission] = useState(null);
-  // const [cameraType, setCameraType] = useState(Camera.Constants.Type.front);
   const [flashMode, setFlashMode] = useState(false);
 	const [imageBase64, setImageBase64] = useState('');
   const [capturedPhoto, setCapturedPhoto] = useState(null);
   const cameraRef = useRef()
 
   useEffect(() => {
-    // (async () => {
-    //   const { status } = await Camera.requestCameraPermissionsAsync();
-    //   sethasCameraPermission(status);
-    // })();
-    // (async () => {
-    //   const cameraPermission = await Camera.requestCameraPermissionsAsync();
-    //   const mediaLibraryPermission = await MediaLibrary.requestPermissionsAsync();
-    //   setHasCameraPermission(cameraPermission.status === "granted");
-    //   setHasMediaLibraryPermission(mediaLibraryPermission.status === "granted");
-    // })();
     initPermission()
   }, []);
 
@@ -55,34 +36,19 @@ export default function SelfieKTP(props) {
       const file = await cameraRef.current.takePhoto({
 				flash: flashMode,
 			});
-			// const response = await RNFS.readFile(`file://${file.path}`, 'base64')
 			setCapturedPhoto(file);
-			// setImageBase64(response)
     }
   };
 
   const confirmCapture = async() => {
     await AsyncStorage.setItem('selfie_image', JSON.stringify(capturedPhoto))
-    // await MediaLibrary.saveToLibraryAsync(capturedPhoto.uri)
 		props.navigation.navigate('Resume', {screen : 'Review', params: {}, })
-    // router.replace('/resume/review')
   }
-
-//   if (hasCameraPermission === null) {
-//     return <View />;
-//   }
-//
-//   if (hasCameraPermission === false) {
-//     return <Text>No access to camera</Text>;
-//   }
 
   const { width, height } = Dimensions.get('window');
 
   return (
     <View style={styles.container}>
-      {/* <Stack.Screen
-        options={{header: () => null}}
-      /> */}
 			<View style={{ flexDirection: 'row', }}>
         <Header backButton title={'KTP Selfie'} style={{ flex: 1, }} navigation={props.navigation}/>
 			</View>
@@ -140,14 +106,8 @@ export default function SelfieKTP(props) {
 						</View>
 
             <View style={{position: 'absolute', width: width, height: width, alignItems: 'stretch', justifyContent:'center'}}>
-                <Image source={png_frame_selfie} resizeMethod='scale' resizeMode='stretch' style={{width: '100%', height: '100%'}}/>
-              {/* <View style={{alignItems: 'center', padding: 16, justifyContent: 'center', transform: 'scale(0.7)', backgroundColor: 'red'}}>
-                <Image source={png_frame_face} resizeMode='contain' style={{width: '100%'}}/>
-                <Image source={png_frame_ktp} resizeMode='contain' style={{width: '100%'}}/>
-              </View> */}
+              <Image source={png_frame_selfie} resizeMethod='scale' resizeMode='stretch' style={{width: '100%', height: '100%'}}/>
             </View>
-            {/* <View style={{width: width - 48, aspectRatio: 850/520, borderWidth: 3, borderColor: 'white', position: 'absolute', borderRadius: 16}}>
-            </View> */}
           </View>
         )}
     </View>
@@ -168,7 +128,6 @@ const styles = StyleSheet.create({
   captureButton: {
     width: 60,
     height: 60,
-    // backgroundColor: 'white',
     borderRadius: 100,
     borderWidth: 3,
     borderColor: 'white',

@@ -1,6 +1,5 @@
 import { ScrollView, StyleSheet, Text, View, FlatList, TouchableNativeFeedback, Image } from 'react-native'
 import React, { useEffect, useState } from 'react'
-// import { Stack, useRouter } from 'expo-router'
 import Header from '../../components/common/header/header'
 import { COLORS, FONTSTYLES, SIZES, FONTS } from '../../constants'
 import { Button, TextField, HeaderResume, } from '../../components'
@@ -9,24 +8,13 @@ import { gif_faceRecognition } from '../../assets'
 import AsyncStorage from '@react-native-async-storage/async-storage'
 
 export default function FaceRecognition(props) {
-	// const router = useRouter()
-
-	// const getIdImage64Async = async () => {
-	// 	let a = await AsyncStorage.getItem('id_image')
-	// 	// console.log('base64', JSON.parse(a))
-	// }
 
 	useEffect(() => {
 		AsyncStorage.setItem('lastResumePage', 'FaceRecognition')
 	}, [])
 
 	return (
-		<>
-			{/* <Stack.Screen
-				options={{
-					header: () => null
-				}}
-			/> */}
+		<View>
 			<View style={{ backgroundColor: 'white' }}>
 				<Header backButton title={'Pengisian Resume'} navigation={props.navigation}/>
 			</View>
@@ -43,7 +31,7 @@ export default function FaceRecognition(props) {
 			<View style={{ padding: 16, backgroundColor: COLORS.white }}>
 				<Button title={'Lanjut'} style={{ height: 30 }} onPress={() => props.navigation.navigate('Resume', {screen : 'SelfieKtp', params: {}, })} />
 			</View>
-		</>
+		</View>
 	)
 }
 
@@ -69,8 +57,6 @@ const styles = StyleSheet.create({
 		padding: SIZES.xLarge
 	},
 	svg: {
-		// width:'100%',
-		// aspectRatio: 3/2
 	},
 	title: {
 		fontFamily: FONTS.semibold,

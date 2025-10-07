@@ -1,6 +1,5 @@
 import {StyleSheet, Text, View, Image } from 'react-native'
 import React, { useEffect } from 'react'
-// import { Stack, useRouter } from 'expo-router'
 import Header from '../../components/common/header/header'
 import { COLORS, FONTSTYLES, SIZES, FONTS } from '../../constants'
 import { Button, HeaderResume, } from '../../components'
@@ -8,19 +7,13 @@ import {png_resumeKtp } from '../../assets'
 import AsyncStorage from '@react-native-async-storage/async-storage'
 
 export default function KTP(props) {
-	// const router = useRouter()
 
 	useEffect(() => {
 		AsyncStorage.setItem('lastResumePage', 'KTP')
 	}, [])
 
 	return (
-		<>
-			{/* <Stack.Screen
-				options={{
-					header: () => null
-				}}
-			/> */}
+		<View>
 			<View style={{ backgroundColor: 'white' }}>
 				<Header backButton title={'Pengisian Resume'} navigation={props.navigation}/>
 			</View>
@@ -37,7 +30,7 @@ export default function KTP(props) {
 			<View style={{ padding: 16, backgroundColor: COLORS.white }}>
 				<Button title={'Lanjut'} style={{ height: 30 }} onPress={() => props.navigation.navigate('Resume', {screen : 'KtpCamera', params: {}, })} />
 			</View>
-		</>
+		</View>
 	)
 }
 
@@ -63,8 +56,6 @@ const styles = StyleSheet.create({
 		padding: SIZES.xLarge
 	},
 	svg: {
-		// width:'100%',
-		// aspectRatio: 3/2
 	},
 	title: {
 		fontFamily: FONTS.semibold,

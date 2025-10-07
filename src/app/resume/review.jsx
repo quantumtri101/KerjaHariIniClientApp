@@ -12,17 +12,9 @@ import {
 } from "react-native";
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import RNFS from 'react-native-fs';
-// import {
-// 	Stack,
-// 	useFocusEffect,
-// 	useLocalSearchParams,
-// 	useLocalSearchstate,
-// 	useRouter,
-// } from "expo-router";
 import Header from "../../components/common/header/header";
 import { COLORS, FONTSTYLES, SIZES, FONTS } from "../../constants";
 import { Button, CheckBox, HeaderResume, } from "../../components";
-// import { FontAwesome, MaterialCommunityIcons } from "@expo/vector-icons";
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 import FontAwesome from 'react-native-vector-icons/FontAwesome';
 import AsyncStorage from "@react-native-async-storage/async-storage";
@@ -30,9 +22,6 @@ import cityLabel from "../../hook/getLabel";
 import useFetch from "../../hook/useFetch";
 import moment from "moment";
 import skill from "./skill";
-// import * as MediaLibrary from "expo-media-library";
-// import * as FileSystem from "expo-file-system";
-// import useBackHandler from "../../hook/useBackHandler";
 
 const statusData = [
 	{ name: 'Belum Kawin', id: 'unmarried', },
@@ -51,9 +40,8 @@ const CardItemList = ({ item }) => {
 };
 
 const CardHeader = ({ title, icon, route }) => {
-	// const router = useRouter();
 	return (
-		<>
+		<View>
 			<View style={styles.cardHeaderContainer}>
 				<MaterialCommunityIcons name={icon} size={36} color={COLORS.rockBlue} />
 				<Text numberOfLines={2} ellipsizeMode="tail" style={styles.cardTitle}>
@@ -61,7 +49,6 @@ const CardHeader = ({ title, icon, route }) => {
 				</Text>
 				<View style={{ flex: 1 }} />
 				<View style={{ borderRadius: SIZES.large, overflow: "hidden" }}>
-					{/* <TouchableNativeFeedback onPress={() => router.push('/resume/' + route + '?reviewResume=true')}> */}
 					<View style={{ padding: SIZES.small / 2 }}>
 						<MaterialCommunityIcons
 							name="chevron-right"
@@ -69,18 +56,14 @@ const CardHeader = ({ title, icon, route }) => {
 							color={COLORS.rockBlue}
 						/>
 					</View>
-					{/* </TouchableNativeFeedback> */}
 				</View>
-				{/* <FontAwesome name="file-text" size={36} color="black" /> */}
 			</View>
 			<View style={styles.divider} />
-		</>
+		</View>
 	);
 };
 
 export default function ReviewResume(props) {
-	// const router = useRouter();
-	// const { editResume, refresh } = useLocalSearchParams();
 	const [informasi_01, setInformasi_01] = useState();
 	const [informasi_02, setInformasi_02] = useState();
 	const [arr_experience, setArr_experience] = useState();
@@ -193,11 +176,9 @@ export default function ReviewResume(props) {
 			selfie_image: selfie_image_base64,
 		};
 		postResume.setRefetch(data);
-		// postResume.consoleQuery(data)
 	};
 
 	const fetchImageBase64 = async (image) => {
-		// const asset = await MediaLibrary.getAssetInfoAsync(id);
 		const response = await RNFS.readFile(`file://${image.path}`, 'base64')
 		return response;
 	};
@@ -205,8 +186,6 @@ export default function ReviewResume(props) {
 	const fetchData = useCallback(() => {
     return new Promise((resolve) => {
       setTimeout(() => {
-        // setData('Refreshed data: ' + new Date().toLocaleTimeString());
-        // resolve();
         getResume.refetch()
         resolve()
       }, 300);
@@ -218,49 +197,17 @@ export default function ReviewResume(props) {
     fetchData().then(() => setRefreshing(false));
   }, [fetchData]);
 
-  // useFocusEffect(
-  //   useCallback(() => {
-  //     if (firstRender.current) {
-  //       firstRender.current = false;
-  //       return;
-  //     }
-  //     onRefresh();
-  //   }, [onRefresh])
-  // );
-
 	useEffect(() => {
 		props.route.params.editResume ? getResume.refetch() : getAsyncStorage();
-		// const backHandler = BackHandler.addEventListener("hardwareBackPress", () => {
-		// 	return true;
-		// });
-		// return () => backHandler.remove();
-		// console.log()
 
 		AsyncStorage.setItem('lastResumePage', 'Review')
 	}, []);
 
 	useEffect(() => {
-		// console.log(getResume.data);
 		initDataFromAPI();
 	}, [getResume.data]);
 
-	// useEffect(() => {
-	//   console.log('id_image', id_image)
-	//   id_image && fetchImageBase64(id_image.id, 'id_image');
-	// }, [id_image]);
-
-	// useEffect(() => {
-	//   console.log('selfie_image', selfie_image)
-	//   selfie_image && fetchImageBase64(selfie_image.id, 'selfie_image');
-	// }, [selfie_image]);
-
-	// useEffect(() => {
-	//   console.log('postData', postData)
-	//   postData != null && postResume.fetchData()
-	// },[postData])
-
 	useEffect(() => {
-		// console.log(postResume.data.data)
 		if (postResume.data != null) {
 			if (postResume.data.status == "success") {
 				AsyncStorage.removeItem("informasi_01");
@@ -270,9 +217,7 @@ export default function ReviewResume(props) {
 				AsyncStorage.removeItem("id_image");
 				AsyncStorage.removeItem("selfie_image");
 				props.navigation.navigate('Resume', {screen : 'Finish', params: {}, })
-				// router.replace("/resume/finish");
 			}
-			// console.log('Fetch Error :', postResume.data?.message)
 			else console.log("Fetch Error :", postResume.data?.message);
 		} else console.log("Fetch Error 2 :");
 
@@ -281,11 +226,6 @@ export default function ReviewResume(props) {
 
 	return (
 		<View style={{ flex: 1, }}>
-			{/* <Stack.Screen
-				options={{
-					header: () => null,
-				}}
-			/> */}
 			<View style={{ flexDirection: 'row', }}>
 				<Header
 					style={{ flex: 1, }}
@@ -305,9 +245,6 @@ export default function ReviewResume(props) {
 				<TouchableOpacity
 					onPress={() =>
 						props.navigation.navigate('Resume', {screen : 'Informasi01', params: {editResume: props.route.params.editResume, reviewResume: !props.route.params.editResume, onRefresh: () => getResume.refetch(), }, })
-						// router.push(
-						// 	"/resume/informasi_01?" + (editResume ? "editResume=true" : "reviewResume=true")
-						// )
 					}>
 					<View style={styles.cardContainer}>
 						<CardHeader title={"Informasi 1"} icon={"file"} route={"informasi_01"} />
@@ -336,9 +273,6 @@ export default function ReviewResume(props) {
 				<TouchableOpacity
 					onPress={() =>
 						props.navigation.navigate('Resume', {screen : 'Informasi02', params: {editResume: props.route.params.editResume, reviewResume: !props.route.params.editResume, onRefresh: () => getResume.refetch(), }, })
-						// router.push(
-						// 	"/resume/informasi_02?" + (editResume ? "editResume=true" : "reviewResume=true")
-						// )
 					}>
 					<View style={styles.cardContainer}>
 						<CardHeader title={"Informasi 2"} icon={"file"} route={"informasi_02"} />
@@ -374,9 +308,6 @@ export default function ReviewResume(props) {
 				<TouchableOpacity
 					onPress={() =>
 						props.navigation.navigate('Resume', {screen : 'PengalamanKerja', params: {editResume: props.route.params.editResume, reviewResume: !props.route.params.editResume, onRefresh: () => getResume.refetch(), }, })
-						// router.push(
-						// 	"/resume/pengalamanKerja?" + (editResume ? "editResume=true" : "reviewResume=true")
-						// )
 					}>
 					<View style={styles.cardContainer}>
 						<CardHeader title={"Pengalaman Kerja"} icon={"file"} route={"pengalamanKerja"} />
@@ -397,7 +328,6 @@ export default function ReviewResume(props) {
 				<TouchableOpacity
 					onPress={() =>
 						props.navigation.navigate('Resume', {screen : 'Skill', params: {editResume: props.route.params.editResume, reviewResume: !props.route.params.editResume, onRefresh: () => getResume.refetch(), }, })
-						// router.push("/resume/skill?" + (editResume ? "editResume=true" : "reviewResume=true"))
 					}>
 					<View style={styles.cardContainer}>
 						<CardHeader title={"Skill"} icon={"file"} route={"skill"} />
@@ -420,7 +350,6 @@ export default function ReviewResume(props) {
 				</TouchableOpacity>
 
 				{/* KTP */}
-				{/* <TouchableOpacity onPress={() => router.push('/resume/ktp?' + (editResume == true ? 'editResume=true' : 'reviewResume=true'))} > */}
 				<View style={styles.cardContainer}>
 					<CardHeader title={"KTP"} icon={"file"} route={"ktp"} />
 					{
@@ -448,9 +377,6 @@ export default function ReviewResume(props) {
 						</View>
 					}
 				</View>
-				{/* </TouchableOpacity> */}
-
-				{/* <Text>{id_image}</Text> */}
 			</ScrollView>
 			{
 				!props.route.params.editResume &&
@@ -460,7 +386,6 @@ export default function ReviewResume(props) {
 						textStyle={styles.checkBoxText}
 						onPress={() => setAgreement(!agreement)}
 					/>
-					{/* <Button title={'Lanjut'} style={{ height: 30 }} onPress={() => { router.push('/resume/finish') }} disable={!agreement}/> */}
 					{
 						postResume.isLoading || isLoading ?
 							<ActivityIndicator
@@ -513,8 +438,6 @@ const styles = StyleSheet.create({
 		backgroundColor: "#EDF1F7",
 	},
 	detailContainer: {
-		// paddingHorizontal: SIZES.medium,
-		// paddingBottom: SIZES.medium,
 		gap: SIZES.medium / 4,
 	},
 	detailContainerRow: {

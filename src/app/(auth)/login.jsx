@@ -12,7 +12,6 @@ import {
 } from "react-native";
 import React, { useEffect, useRef, useState } from "react";
 import Header from "../../components/common/header/header";
-// import { Link, Stack, useRouter } from "expo-router";
 import { COLORS, FONTS, FONTSTYLES, SIZES } from "../../constants";
 import { Skeleton, TextField, Button } from "../../components";
 import useFetch from "../../hook/useFetch";
@@ -21,7 +20,6 @@ import * as Utils from "../../utils";
 import messaging from "@react-native-firebase/messaging";
 
 export default function LoginScreen(props) {
-	// const router = useRouter();
 	const [phoneNum, setPhoneNum] = useState();
 	const [password, setPassword] = useState();
 	const [fcmToken, setFcmToken] = useState();
@@ -86,40 +84,22 @@ export default function LoginScreen(props) {
 	};
 
 	const generateFCMDeviceToken = async () => {
-		// await messaging().registerDeviceForRemoteMessages();
 		const token = await messaging().getToken();
 		setFcmToken(token);
-		// return await AsyncStorage.setItem('token', token)
 	};
 
 	useEffect(() => {
 		PermissionsAndroid.request(PermissionsAndroid.PERMISSIONS.POST_NOTIFICATIONS);
-		// getToken()
 		generateFCMDeviceToken();
 	}, []);
 
 	useEffect(() => {
-		// setToken('Bearer 101|4OZfiotOxgpnn783dJdlnXdT5x2NcRac0o99SH6K')
 		if (data.status == "success") {
-			// router.replace('/home')
 			isRequirementFinish();
 			lastRequirementPage();
 
 			setToken(data.token);
 			props.navigation.replace('Home', {screen : 'HomeTab'})
-
-			// if (data.user.phone_verified_at == null) {
-			// 	setTempToken(data.token);
-			// 	AsyncStorage.setItem('tempToken', data.token)
-			// 	props.navigation.replace('Auth', {screen : 'OTPScreen', params: {prev: 'login', }, })
-			// } else if (isRequirementFinish == null) {
-			// 	props.navigation.replace('FormRekomendasi', {screen : 'Start', })
-			// } else if (isRequirementFinish == "false") {
-			// 	router.replace(lastRequirementPage);
-			// } else {
-			// 	setToken(data.token);
-			// 	props.navigation.replace('Home', {screen : 'home'})
-			// }
 		} else if (data.status == "error") {
 			setIsPhoneError(false);
 			setIsPassError(false);
@@ -139,18 +119,12 @@ export default function LoginScreen(props) {
 
 
 			<ScrollView style={styles.scrollView}>
-				{/* <Stack.Screen
-					options={{
-						header: () => <Header />,
-					}}
-				/> */}
 				<View style={{ flex: 1, }}>
 					<Header/>
 
 					<View style={styles.container}>
 						<Text style={FONTSTYLES.h1}>Selamat Datang{"\n"}Kembali</Text>
 						<Text style={FONTSTYLES.p}>Lakukan Pengisian Data Anda</Text>
-						{/* <Skeleton height={40} width={100} borderRadius={16}/> */}
 						<TextField
 							ref={phoneRef}
 							containerStyle={{ marginTop: 40 }}
@@ -180,7 +154,6 @@ export default function LoginScreen(props) {
 						<Text
 							onPress={() => {
 								props.navigation.navigate('Auth', {screen : 'ForgotPassword', })
-								// router.push("/(auth)/forgotPass");
 							}}
 							style={[
 								FONTSTYLES.p,
@@ -202,25 +175,6 @@ export default function LoginScreen(props) {
 							:
 								<Button title="Masuk" onPress={() => handleLogin()} style={{ marginTop: SIZES.large }} />
 						}
-						{/* <View
-							style={{
-								marginTop: 44,
-								marginBottom: SIZES.xLarge,
-								flexDirection: "row",
-								justifyContent: "center",
-								gap: SIZES.small,
-							}}>
-							<Text style={FONTSTYLES.p}>Belum ada akun?</Text>
-							<TouchableOpacity
-								onPress={() => {
-									props.navigation.replace('Auth', {screen : 'Register', })
-									// router.push("/(auth)/register");
-								}}>
-								<Text style={[FONTSTYLES.p, { color: COLORS.primary, fontFamily: FONTS.bold }]}>
-									Lakukan Registrasi
-								</Text>
-							</TouchableOpacity>
-						</View> */}
 					</View>
 				</View>
 			</ScrollView>

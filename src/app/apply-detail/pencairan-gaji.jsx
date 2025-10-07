@@ -2,26 +2,10 @@ import { StyleSheet, Text, TouchableOpacity, View } from 'react-native'
 import React, { useState } from 'react'
 import { useIsFocused } from '@react-navigation/native';
 import { COLORS, FONTSTYLES, SIZES } from '../../constants';
-// import { MaterialCommunityIcons } from '@expo/vector-icons'
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 
 export default function PencairanGaji(props) {
   const [conHeight, setConHeight] = useState(0)
-  // const list = [
-  //   [
-  //     'Gaji Pokok',
-  //     props.applicationData.salary_approve_format,
-  //     'Senin, 1 Jan 2023 Pk. 09.00',
-  //     props.applicationData.is_approve_salary == 'not_yet_approved' ? 'Sedang diproses' : 'Tercairkan ' + props.applicationData.salary_sent_at,
-  //     true
-  //   ],
-  //   [
-  //     'Gaji Lemburan',
-  //     props.applicationData.additional_salary_format,
-  //     'Gaji Lemburan maih dalam tahap verifikasi',
-  //     false
-  //   ],
-  // ]
   const isFocused = useIsFocused();
   const [isExpanded, setIsExpanded] = useState(false);
 
@@ -74,7 +58,6 @@ export default function PencairanGaji(props) {
 
 const styles = StyleSheet.create({
   mainContainer: {
-    // backgroundColor: COLORS.lightWhite,
     paddingHorizontal: SIZES.medium,
     paddingVertical: SIZES.large
   },

@@ -1,14 +1,11 @@
 import { View, Text, TextInput, ScrollView, TouchableOpacity, ActivityIndicator, StyleSheet, Image, } from 'react-native'
 import React, { useEffect, useRef, useState } from 'react'
-// import { Stack, useLocalSearchParams, useRouter } from 'expo-router'
 import { TextField, Button, Modals, Header } from '../../components'
 import { COLORS, FONTS, FONTSTYLES, SIZES } from '../../constants'
 import { svg_confirmed } from '../../assets'
 import useFetch from '../../hook/useFetch'
-import Check_TextField_Phone from '../../utils'
 
 export default function ChangePass(props) {
-  // const router = useRouter()
   const { tmp_pass } = useLocalSearchParams()
   const [modalVisible, setModalVisible] = useState(false)
   const [isPhoneError, setIsPhoneError] = useState(false)
@@ -31,7 +28,6 @@ export default function ChangePass(props) {
   const modalButton = () => {
     setModalVisible(false)
 		props.navigation.replace('Auth', {screen : 'Login', })
-    // router.replace('/login')
   }
 
   useEffect(() => {
@@ -53,13 +49,6 @@ export default function ChangePass(props) {
       paddingVertical: SIZES.xSmall,
       backgroundColor: COLORS.white
     }}>
-      {/* <Stack.Screen
-        options={{
-          headerShadowVisible: false,
-          headerTitle: ''
-          // header: () => (<Header />),
-        }}
-      /> */}
 			<Header />
 
       <View style={{
@@ -80,7 +69,6 @@ export default function ChangePass(props) {
           secureTextEntry
           error={isPhoneError}
           errorMessage={isPhoneErrorMessage}
-        // keyboardType='phone-pad'
         />
         {isLoading ?
           <ActivityIndicator size={'large'} color={COLORS.primary} />

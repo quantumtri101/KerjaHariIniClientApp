@@ -1,22 +1,14 @@
 import { Image, StyleSheet, Text, View, ScrollView, FlatList, Pressable, ActivityIndicator } from 'react-native'
 import React from 'react'
-// import { Stack, useLocalSearchParams, useRouter } from 'expo-router'
 import { COLORS, FONTS, FONTSTYLES, SIZES } from '../../constants'
 import { Button, Header } from '../../components'
-// import { FontAwesome5 } from '@expo/vector-icons';
 import { png_qrcode, logo, JGAicon } from '../../assets'
 import useFetch from '../../hook/useFetch'
 import { useEffect } from 'react'
-// import QRCodeStyled from 'react-native-qrcode-styled'
 import QRCode from 'react-native-qrcode-svg';
-// import { Svg, SvgFromUri, SvgXml, SvgUri } from 'react-native-svg'
 import { useState } from 'react'
-// import { atob } from 'buffer'
-// import base64 from 'react-native-base64'
 
 export default function MyQR(props) {
-  // const router = useRouter()
-  // const { amount } = useLocalSearchParams()
   const getProfile = useFetch('GET', 'auth/profile', {})
 
   const list = [
@@ -28,10 +20,6 @@ export default function MyQR(props) {
   const [qrCode, setQrCode] = useState()
 
   useEffect(() => {
-    console.log('QRCODE', getProfile.data.data?.qr_code_id)
-    // const decode = base64.decode(getProfile.data.data?.qr_code_id)
-    // console.log(decode)
-    // setQrCode(decode)
   }, [getProfile.data])
 
   useEffect(() => {
@@ -40,32 +28,20 @@ export default function MyQR(props) {
 
   return (
     <>
-      {/* <Stack.Screen
-        options={{
-          header: () => null
-        }}
-      /> */}
       <View style={{ backgroundColor: 'white' }}>
         <Header backButton title={'Lihat QR Code'} navigation={props.navigation}/>
       </View>
       <View style={styles.mainContainer}>
         <View style={{ alignItems: 'center' }}>
-          {/* <Pressable onPress={() => router.push('/bypassRecruit')}> */}
-            {/* <Image source={png_qrcode} resizeMode='center' style={{height: 244, width: 244}}/> */}
-            {/* <ActivityIndicator size={'large'} color={COLORS.primary} /> */}
-            {getProfile.isLoading ?
-              <ActivityIndicator size={'large'} color={COLORS.primary} />
-              :
-								<QRCode
-									value={getProfile.data.data?.id}/>
-            }
-              {/* <SvgXml xml={qrCode} /> */}
-            {/* <SvgXml xml={qrCode} /> */}
-          {/* </Pressable> */}
+          {
+            getProfile.isLoading ?
+            <ActivityIndicator size={'large'} color={COLORS.primary} />
+            :
+              <QRCode value={getProfile.data.data?.id}/>
+          }
         </View>
         <View style={styles.earningContainer}>
           <Text style={styles.earning}>{getProfile.data.data?.name}</Text>
-          {/* <Text style={styles.earningTitle}>1231 2132 1231 23</Text> */}
         </View>
       </View>
       <View style={{ padding: SIZES.medium, backgroundColor: COLORS.white }}>

@@ -11,12 +11,9 @@ import {
 	ActivityIndicator,
 } from "react-native";
 import React, { useEffect, useReducer, useState } from "react";
-// import { Stack, useLocalSearchParams, useRouter } from "expo-router";
 import Header from "../../components/common/header/header";
 import { COLORS, FONTS, FONTSTYLES, SIZES } from "../../constants";
 import { Button, TextField, HeaderResume, } from "../../components";
-// import { FontAwesome5 } from "@expo/vector-icons";
-import FontAwesome5 from 'react-native-vector-icons/FontAwesome5';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 import moment from "moment";
 import useFetch from "../../hook/useFetch";
@@ -32,7 +29,6 @@ export default function PengalamanKerja(props) {
 
 	//===ItemListStart===//
 	const ItemList = ({ item, index }) => {
-		// const a = getCity.data.data?.filter(i => i.id == ((editResume, !flag_afterInitRecord) ? item?.city_id : (editResume, flag_afterInitRecord) && item.city?.id))
 		const a = getCity.data.data?.filter((i) => i.id == item.city.id);
 
 		return (
@@ -54,9 +50,7 @@ export default function PengalamanKerja(props) {
 								{item.start_year}-{item.end_year}
 							</Text>
 							<MaterialCommunityIcons name="map-marker" size={16} color={COLORS.gray} />
-							{/* <Text style={[FONTSTYLES.p_12, { flex: 1 }]}>{a?.[0]?.name}</Text> */}
 							<Text style={[FONTSTYLES.p_12, { flex: 1, marginLeft: SIZES.xSmall, }]}>{a?.[0].name}</Text>
-							{/* <Text style={[FONTSTYLES.p_12, { flex: 1 }]}>{(editResume, !flag_afterInitRecord) ? a.city_id : (editResume, flag_afterInitRecord) ? item.city.id : item.city.id}</Text> */}
 						</View>
 						<Text style={[FONTSTYLES.p_12]}>{item.corporation}</Text>
 					</View>
@@ -66,13 +60,9 @@ export default function PengalamanKerja(props) {
 	};
 	//===ItemListEnd===//
 
-	// const router = useRouter();
-	// const { reviewResume, editResume } = useLocalSearchParams();
-
 	const [view, setView] = useState("list");
 
 	const pengalaman = [];
-	// const pengalamanLength = pengalaman.length + 1
 	const year = [];
 	for (let i = 1970; i <= moment().get("year"); i++) {
 		year.push({ name: i.toString(), id: i });
@@ -126,13 +116,11 @@ export default function PengalamanKerja(props) {
 	};
 
 	const handleRecord = () => {
-		// console.log(name)
 		if (
 			(handleError(name, setNameError),
 			handleError(start_year, setStart_yearError),
 			handleError(end_year, setEnd_yearError),
 			handleError(corporation, setCorporationError) ==
-				// handleError(city, setCityError)
 				false)
 		) {
 			if (edit == true) {
@@ -177,18 +165,15 @@ export default function PengalamanKerja(props) {
 		setEdit(true);
 		setSelectedRecord(index);
 		const a = record[index];
-		// const c = getCity.data.data?.filter(i => i.id == ((editResume, !flag_afterInitRecord) ? a.city_id : (editResume, !flag_afterInitRecord) ? a.city?.id : a.city?.id))
 		const c = getCity.data.data?.filter((i) => i.id == a.city.id);
 
 		setName(a.name);
 		setStart_year(a.start_year);
 		setEnd_year(a.end_year);
 		setCorporation(a.corporation);
-		// setCity((editResume, !flag_afterInitRecord) ? a.city_id : (editResume, !flag_afterInitRecord) ? a.city?.id : a.city?.id)
 		setCity(a.city.id);
 		setDescription(a.description);
 		setCityLabel(c?.[0].name);
-		// console.log('SelectedName', name)
 	};
 
 	const handleCancel = () => {
@@ -236,12 +221,10 @@ export default function PengalamanKerja(props) {
 
 		if (props.route.params.reviewResume) {
 			props.navigation.navigate('Resume', {screen : 'Review', params: {}, })
-			// router.replace("/resume/review");
 		} else if (props.route.params.editResume) {
 			postResume.fetchData();
 		} else {
 			props.navigation.navigate('Resume', {screen : 'Skill', params: {}, })
-			// router.push("/resume/skill");
 		}
 	};
 
@@ -264,14 +247,6 @@ export default function PengalamanKerja(props) {
 	useEffect(() => {
 		const backAction = () => {
 			view == "form" ? handleCancel() : props.navigation.goBack();
-			// Alert.alert('Hold on!', 'Are you sure you want to go back?', [
-			//   {
-			//     text: 'Cancel',
-			//     onPress: () => null,
-			//     style: 'cancel',
-			//   },
-			//   {text: 'YES', onPress: () => BackHandler.exitApp()},
-			// ]);
 			return true;
 		};
 
@@ -279,9 +254,6 @@ export default function PengalamanKerja(props) {
 
 		return () => backHandler;
 	}, [view]);
-
-	// useEffect(() => {
-	// }, [reviewResume])
 
 	useEffect(() => {
 		props.route.params.reviewResume && handleReviewEdit();
@@ -315,7 +287,6 @@ export default function PengalamanKerja(props) {
 		}
 		else
 			console.log(postResume.data.message)
-			// router.replace("resume/review?editResume=true&refresh=true");
 	}, [postResume.data]);
 
 	useEffect(() => {
@@ -326,21 +297,8 @@ export default function PengalamanKerja(props) {
 		setAutoCompleteSuggestList(citySuggest);
 	}, [getCity.data]);
 
-	useEffect(() => {
-		console.log("record", record);
-	}, [record]);
-
-	// useEffect(() => {
-	//   console.log("autoCompleteSelectedItem", autoCompleteSelectedItem);
-	// }, [autoCompleteSelectedItem]);
-
 	return (
 		<AutocompleteDropdownContextProvider>
-			{/* <Stack.Screen
-				options={{
-					header: () => null,
-				}}
-			/> */}
 			<View style={{ backgroundColor: "white" }}>
 				<Header
 					backButton
@@ -413,18 +371,6 @@ export default function PengalamanKerja(props) {
 						errorMessage={"Silahkan lengkapi nama perusahaan"}
 						value={corporation}
 					/>
-					{/* <TextField
-            picker
-            pickerData={getCity.data.data}
-            required
-            label={"Lokasi Bekerja"}
-            placeholder={"Kota"}
-            error={cityError}
-            errorMessage={"Silahkan Pilih Kota"}
-            value={(v) => setCity(v) || setCityError(v == "" ? true : false)}
-            preSelected={city}
-            preSelectedLabel={cityLabel}
-          /> */}
 					<View style={{ paddingBottom: SIZES.small }}>
 						<Text style={[FONTSTYLES.inputLabel, { marginBottom: SIZES.xSmall / 2 }]}>
 							Lokasi Bekerja

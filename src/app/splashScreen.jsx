@@ -9,18 +9,10 @@ import {
 } from 'react-native';
 
 import AsyncStorage, { useAsyncStorage } from "@react-native-async-storage/async-storage";
-import useFetch from "../hook/useFetch";
-import { COLORS } from "../constants";
-// import notifee, { EventType } from "@notifee/react-native";
-import messaging from "@react-native-firebase/messaging";
 
 export default function SplashScreen(props) {
 	useEffect(() => {
 		setTimeout(async () => {
-			// await AsyncStorage.removeItem("lastRequirementPage")
-			// await AsyncStorage.removeItem("lastResumePage")
-			// await AsyncStorage.removeItem("lastQuizPage")
-
 			const token = await AsyncStorage.getItem("token");
 			const tempToken = await AsyncStorage.getItem("tempToken");
 			const isRequirementFinish = await AsyncStorage.getItem("isRequirementFinish");
@@ -29,8 +21,6 @@ export default function SplashScreen(props) {
 			const lastResumePage = await AsyncStorage.getItem("lastResumePage");
 			const lastQuizPage = await AsyncStorage.getItem("lastQuizPage");
 			const notifRedirect = await AsyncStorage.getItem("notifRedirect");
-			// await AsyncStorage.removeItem('notifRedirect')
-			// console.log(lastResumePage)
 
 
 			if (tempToken != null)
@@ -45,12 +35,9 @@ export default function SplashScreen(props) {
 				props.navigation.replace('Resume', {screen : lastResumePage, params: {reviewResume: false, editResume: false,} })
 			else if (lastQuizPage != null)
 				props.navigation.navigate('Quiz', {screen : lastQuizPage, })
-				// router.replace(lastRequirementPage);
 			else if (notifRedirect != null) {
-					// router.replace('/home')
-					props.navigation.replace('Home', {screen : notifRedirect, })
-					// router.push("/" + notifRedirect);
-					await AsyncStorage.removeItem("notifRedirect");
+				props.navigation.replace('Home', {screen : notifRedirect, })
+				await AsyncStorage.removeItem("notifRedirect");
 			}
 			else
 				props.navigation.replace('Home', {screen : 'HomeTab'})

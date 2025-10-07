@@ -11,17 +11,13 @@ import {
 import DeviceInfo from 'react-native-device-info';
 import React, { useCallback, useEffect, useState } from "react";
 import { COLORS, FONTS, FONTSTYLES, SIZES } from "../../constants";
-// import { MaterialCommunityIcons, FontAwesome5 } from "@expo/vector-icons";
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
-import FontAwesome5 from 'react-native-vector-icons/FontAwesome5';
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import Header from "../../components/common/header/header";
-// import { useRouter, useFocusEffect } from "expo-router";
 import useFetch from "../../hook/useFetch";
 import AsyncStorage, {
   useAsyncStorage,
 } from "@react-native-async-storage/async-storage";
-import { formatCurrency } from "../../utils";
 import moment from "moment";
 import "moment/locale/id";
 import { LocalSvg } from "react-native-svg/css";
@@ -30,7 +26,6 @@ import Base from "../../utils/base";
 
 export default function Profile(props) {
 	var base = new Base()
-  // const router = useRouter();
   const [token, setToken] = useState(null);
   const { getItem, setItem } = useAsyncStorage("token");
 	const menu = [
@@ -44,16 +39,6 @@ export default function Profile(props) {
 			title: "Ganti Password",
 			onPress: () => props.navigation.navigate('Profile', {screen: 'ChangePassProfile', params: { params_id: getProfile.data.data?.id, }}),
 		},
-		// {
-		// 	icon: "qrcode",
-		// 	title: "Lihat QR Code Anda",
-		// 	onPress: () => props.navigation.navigate('Profile', {screen: 'MyQR', params: { }}),
-		// },
-		// {
-		// 	icon: "file",
-		// 	title: "Edit Resume",
-		// 	onPress: () => props.navigation.navigate('Resume', {screen: 'Review', params: {editResume: true, }}),
-		// },
 		{
 			icon: "history",
 			title: "Syarat dan Ketentuan",
@@ -119,25 +104,6 @@ export default function Profile(props) {
 					}
           <Text style={styles.username}>{getProfile.data.data?.name}</Text>
         </View>
-
-        {/* <View style={styles.earningContainer}>
-          <View>
-            <Text style={styles.akumulasiText}>Akumulasi Gaji</Text>
-            <Text style={styles.earningText}>
-              {formatCurrency(getProfile.data.data?.salary_balance)}
-            </Text>
-          </View>
-          <TouchableOpacity
-            onPress={() =>
-							props.navigation.navigate('Earning', {screen: 'EarningIndex', params: { salary_balance: getProfile.data.data?.salary_balance, user_id: getProfile.data.data?.id, }})
-            }
-          >
-            <View style={styles.earningMore}>
-              <MaterialCommunityIcons name={"eye"} size={18} color={"white"} />
-              <Text style={styles.earnignMoreText}>Lihat lebih</Text>
-            </View>
-          </TouchableOpacity>
-        </View> */}
 
         <View style={styles.menuContainer}>
           {menu.map((item, index) =>

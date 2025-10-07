@@ -1,42 +1,21 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { StyleSheet, Text, View, Dimensions, TouchableNativeFeedback, TouchableOpacity, Image } from 'react-native';
-import RNFS from 'react-native-fs';
-// import { Camera, FlashMode } from 'expo-camera';
-// import { Stack, useRouter } from 'expo-router';
 import { Header, HeaderResume, } from '../../components'
 import { SIZES } from '../../constants';
-// import { MaterialIcons, MaterialCommunityIcons } from '@expo/vector-icons'
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 import { Camera, useCameraDevices, useCameraDevice, } from 'react-native-vision-camera';
 import image from '../../constants/image';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-// import * as MediaLibrary from 'expo-media-library'
 
 export default function CameraScreen(props) {
-  // const router = useRouter()
 	const device = useCameraDevice('back')
-  // const [hasCameraPermission, setHasCameraPermission] = useState(null);
-  // const [hasMediaLibraryPermission, setHasMediaLibraryPermission] = useState(null);
-  // const [cameraType, setCameraType] = useState(Camera.Constants.Type.back);
   const [flashMode, setFlashMode] = useState(false);
 	const [imageBase64, setImageBase64] = useState('');
   const [capturedPhoto, setCapturedPhoto] = useState(null);
   const cameraRef = useRef()
 
   useEffect(() => {
-    // (async () => {
-    //   const { status } = await Camera.requestCameraPermissionsAsync();
-    //   setHasCameraPermission(status);
-    // })();
-    // (async () => {
-    //   const cameraPermission = await Camera.requestCameraPermissionsAsync();
-    //   const mediaLibraryPermission = await MediaLibrary.requestPermissionsAsync();
-    //   setHasCameraPermission(cameraPermission.status === "granted");
-    //   setHasMediaLibraryPermission(mediaLibraryPermission.status === "granted");
-    // })();
-
-
 		initPermission()
   }, []);
 
@@ -54,35 +33,19 @@ export default function CameraScreen(props) {
       const file = await cameraRef.current.takePhoto({
 				flash: flashMode,
 			});
-			// const response = await RNFS.readFile(`file://${file.path}`, 'base64')
       setCapturedPhoto(file);
-			// setImageBase64(response)
     }
   };
 
   const confirmCapture = async () => {
-    // const asset = await MediaLibrary.createAssetAsync(capturedPhoto.uri)
     await AsyncStorage.setItem('id_image', JSON.stringify(capturedPhoto))
-    // await MediaLibrary.saveToLibraryAsync(capturedPhoto.uri)
 		props.navigation.navigate('Resume', {screen : 'FaceRecognition', params: {}, })
-    // router.push('/resume/faceRecognition')
   }
-
-//   if (hasCameraPermission === null) {
-//     return <View />;
-//   }
-//
-//   if (hasCameraPermission === false) {
-//     return <Text>No access to camera</Text>;
-//   }
 
   const { width, height } = Dimensions.get('window');
 
   return (
     <View style={styles.container}>
-      {/* <Stack.Screen
-        options={{ header: () => null }}
-      /> */}
 			<View style={{ flexDirection: 'row', }}>
       	<Header backButton title={'KTP'} style={{ flex: 1, }} navigation={props.navigation}/>
 			</View>
@@ -153,7 +116,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   camera: {
-    // flex: 1,
 		position: 'absolute',
     width: '100%',
     height: '100%',
@@ -161,7 +123,6 @@ const styles = StyleSheet.create({
   captureButton: {
     width: 60,
     height: 60,
-    // backgroundColor: 'white',
     borderRadius: 100,
     borderWidth: 3,
     borderColor: 'white',

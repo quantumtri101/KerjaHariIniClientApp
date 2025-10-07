@@ -2,7 +2,6 @@ import { Text, StyleSheet, View, Modal, Dimensions, ActivityIndicator } from 're
 import React, { Component } from 'react'
 import { COLORS, FONTSTYLES, SIZES } from '../../constants';
 import Button from './Button';
-// import { useRouter } from 'expo-router';
 import { LocalSvg } from 'react-native-svg/css'
 
 export default function Modals({
@@ -19,7 +18,6 @@ export default function Modals({
   ...props
 }) {
 
-  // const router = useRouter()
   const { width, height } = Dimensions.get('window');
 
   return (

@@ -4,22 +4,16 @@ import MapView, { Circle, Marker } from "react-native-maps";
 import Geolocation from '@react-native-community/geolocation';
 import { COLORS, SIZES } from "../constants";
 import { Alert, Button, Header, Modals } from '../components/common'
-// import { Stack, useLocalSearchParams, useRouter } from "expo-router";
-// import * as Location from 'expo-location'
 import { calculateDistance } from "../utils";
-// import { Feather } from '@expo/vector-icons'
 import Feather from 'react-native-vector-icons/Feather';
 import Icons from 'react-native-vector-icons/MaterialCommunityIcons';
 import useFetch from "../hook/useFetch";
 import { svg_qr } from "../assets";
 import moment from "moment";
-// import Icons from '@expo/vector-icons/MaterialCommunityIcons'
 import 'moment/locale/id'
 
 
 export default function Maps(props) {
-  // const router = useRouter()
-  // const { from, state, qrID, jobsName, companyLat, companyLong } = useLocalSearchParams()
   const [disabledProceed, setDisableProceed] = useState(true)
   const [modalVisible, setModalVisible] = useState(false)
 
@@ -32,8 +26,6 @@ export default function Maps(props) {
     latitude: 0,
     longitude: 0,
   })
-
-  // const [hasLocationPermission, setHasLocationPermission] = useState(null)
 
   const postCheckLog = useFetch('POST', 'check-log/action', {
     id: props.route.params.params.qrID,
@@ -56,11 +48,6 @@ export default function Maps(props) {
 				longitude: parseFloat(info.coords.longitude),
 			})
 		})
-    // setTimeout(() => {
-      // getLocation()
-      // checkRadius()
-      // location.latitude == 0 && getLocation()
-    // }, 500);
   }, [])
 
 	function getLocation(){
@@ -83,11 +70,6 @@ export default function Maps(props) {
 
   return (
     <View style={{ flex: 1 }}>
-      {/* <Stack.Screen
-        options={{
-          header: () => null
-        }}
-      /> */}
       <View style={{ zIndex: 9999, }}>
         <Header
           backButton

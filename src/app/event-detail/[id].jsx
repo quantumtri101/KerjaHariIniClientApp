@@ -8,11 +8,9 @@ import {
 	FlatList,
 } from "react-native";
 import React, { useEffect, useState, } from "react";
-// import { Stack, useLocalSearchParams, useRouter } from "expo-router";
 import { COLORS, SIZES, FONTSTYLES, FONTS } from "../../constants";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Badge, Card, Header, Skeleton } from "../../components";
-// import { MaterialCommunityIcons, FontAwesome5 } from "@expo/vector-icons";
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 import FontAwesome5 from 'react-native-vector-icons/FontAwesome5';
 import useFetch from "../../hook/useFetch";
@@ -24,8 +22,6 @@ import { RefreshControl } from "react-native-gesture-handler";
 
 export default function EventDetail(props) {
 	var base = new Base()
-	// const { id } = useLocalSearchParams();
-	// const router = useRouter();
 	const getEvent = useFetch("GET", `event?id=${props.route.params.id}`, {});
 	const getJobs = useFetch("GET", `jobs?event_id=${props.route.params.id}`, {});
 	const [eventStartDate, setEventStartDate] = useState(moment())
@@ -62,11 +58,6 @@ export default function EventDetail(props) {
 				style={{ backgroundColor: "white", position: "relative" }}
 				stickyHeaderIndices={[1]}
 				refreshControl={<RefreshControl refreshing={getJobs.isLoading} onRefresh={() => onRefresh()}/>}>
-				{/* <Stack.Screen
-					options={{
-						header: () => null,
-					}}
-				/> */}
 
 				<View style={{ }}>
 					<Header backButton navigation={props.navigation} title={"Detail Event"} />
@@ -305,7 +296,6 @@ const _jobs = StyleSheet.create({
 		overflow: "hidden",
 	},
 	mainContainer: {
-		// gap: SIZES.xSmall,
 		backgroundColor: COLORS.lightWhite2,
 		borderRadius: SIZES.medium,
 	},
@@ -350,12 +340,8 @@ const _jobs = StyleSheet.create({
 		flexDirection: "row",
 		gap: SIZES.xSmall / 2,
 		alignItems: "center",
-		// paddingHorizontal: SIZES.xxLarge,
-		// paddingVertical: SIZES.medium,
 	},
 	urgentBadge: {
-		// flexShrink: 0,
-		// width: "auto",
 		alignSelf: "flex-start",
 		height: SIZES.xLarge,
 		justifyContent: "center",

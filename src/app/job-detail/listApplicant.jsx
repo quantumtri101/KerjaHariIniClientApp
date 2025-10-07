@@ -1,6 +1,5 @@
 import { Image, StyleSheet, Text, View } from "react-native";
 import { useContext, useState } from "react";
-// import { MaterialCommunityIcons } from "@expo/vector-icons";
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 import { COLORS, FONTSTYLES, SIZES } from "../../constants";
 import { useIsFocused } from "@react-navigation/native";
@@ -12,12 +11,6 @@ export default function ListApplicant({ onStateChange, data, isLoading, navigati
 	const [conHeight, setConHeight] = useState(0);
 
 	const isFocused = useIsFocused();
-
-	const find_dimensions = (layout) => {
-		// const { x, y, width, height } = layout;
-		// setConHeight(height);
-		// onStateChange(height);
-	};
 
 	const ListHeader = ({ value, total, subject }) => {
 		return isLoading ?
@@ -43,8 +36,7 @@ export default function ListApplicant({ onStateChange, data, isLoading, navigati
 	};
 
 	return isFocused &&
-		<View style={[styles.mainContainer, { minHeight: conHeight }]}
-			onLayout={(event) => find_dimensions(event.nativeEvent.layout)}>
+		<View style={[styles.mainContainer, { minHeight: conHeight }]}>
 
 			<View style={{ flexDirection: "row", paddingHorizontal: SIZES.medium, gap: SIZES.medium }}>
 				<ListHeader value={data?.application.length} subject={"Pelamar"} />

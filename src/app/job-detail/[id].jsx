@@ -8,8 +8,6 @@ import {
 	View,
 } from "react-native";
 import React, { useEffect, useState } from "react";
-// import { Stack, useRouter, useLocalSearchParams } from "expo-router";
-// import { MaterialCommunityIcons } from "@expo/vector-icons";
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { createMaterialTopTabNavigator } from "@react-navigation/material-top-tabs";
@@ -25,7 +23,6 @@ import Base from "../../utils/base";
 import useFetch from "../../hook/useFetch";
 import "moment/locale/id";
 import InfoPekerjaan from "./infoPekerjaan";
-import Perusahaan from "./perusahaan";
 import ListApplicant from "./listApplicant";
 import ListApproval from "./listApproval";
 import ListAttendance from "./listAttendance";
@@ -44,8 +41,6 @@ export default function JobDetail(props) {
 	const [statusComponent, setStatusComponent] = useState(null)
 	const [jobsData, setJobsData] = useState({})
 
-	// const router = useRouter();
-	// const { from, urgent, id, userID } = useLocalSearchParams();
 	const getJobs = useFetch("GET", `jobs?id=${props.route.params.id}`, {});
 	const getJobsAttendance = useFetch(
 		"GET",
@@ -93,9 +88,6 @@ export default function JobDetail(props) {
 		},
 		false
 	);
-	// post /jobs/application/change-approve-worker
-	// {
-	// }
 	const [modalVisible, setModalVisible] = useState(false);
 
 	const handleTabFocus = (value) => {
@@ -103,7 +95,6 @@ export default function JobDetail(props) {
 	};
 
 	function ModalCustomButton() {
-		// const router = useRouter();
 		return (
 			<View style={{
 				flexDirection: "row",
@@ -234,11 +225,6 @@ export default function JobDetail(props) {
 
 	return (
 		<View style={{ flex: 1, }}>
-			{/* <Stack.Screen
-				options={{
-					header: () => null,
-				}}
-			/> */}
 			<View style={{
 				backgroundColor: "white",
 				height: useSafeAreaInsets().top,

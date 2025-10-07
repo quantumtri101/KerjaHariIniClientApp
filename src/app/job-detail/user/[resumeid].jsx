@@ -1,21 +1,17 @@
 import { ActivityIndicator, Image, ScrollView, StyleSheet, Text, View } from "react-native";
 import React from "react";
-// import { Stack, useLocalSearchParams } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { COLORS, FONTSTYLES, SIZES } from "../../../constants";
 import { Badge, Header } from "../../../components";
 import { logo } from "../../../assets";
 import useFetch from "../../../hook/useFetch";
-import { calculateAge } from "../../../utils";
 import moment from "moment";
-// import { FontAwesome5 } from "@expo/vector-icons";
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 import ErrorPage from "../../../components/page/ErrorPage";
 import Base from "../../../utils/base";
 
 export default function JobsApplicantUserDetail(props) {
 	var base = new Base()
-	// const { resumeId, status } = useLocalSearchParams();
 
 	const getResume = useFetch("GET", `resume?id=${props.route.params.resumeId}`, {});
 	const getCity = useFetch("GET", "city/all", {});
@@ -44,11 +40,6 @@ export default function JobsApplicantUserDetail(props) {
 		<ErrorPage errorContext={"getResume"} errorMessage={getResume.isError?.response.data.message} />
 	:
 		<View style={{ flex: 1, }}>
-			{/* <Stack.Screen
-				options={{
-					header: () => null,
-				}}
-			/> */}
 			<View style={{
 				backgroundColor: "white",
 				height: useSafeAreaInsets().top,

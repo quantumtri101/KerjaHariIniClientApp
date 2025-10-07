@@ -5,14 +5,11 @@ import {
   TouchableNativeFeedback,
   View,
 } from "react-native";
-// import { MaterialCommunityIcons, FontAwesome5 } from "@expo/vector-icons";
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
-import FontAwesome5 from 'react-native-vector-icons/FontAwesome5';
 import React, { useEffect } from "react";
 import { COLORS, FONTS, FONTSTYLES, SIZES, } from "../../constants";
 import { Badge, Card, Header, Skeleton, } from "./index";
 import Base from "../../utils/base";
-// import { useRouter } from "expo-router";
 import moment from "moment";
 import "moment/locale/id";
 import useFetch from "../../hook/useFetch";
@@ -37,15 +34,6 @@ const Event = ({ data, keys, userID, navigation, }) => {
       color: "#DF2626",
     },
   }
-  // const router = useRouter();
-  // console.log('UrgentData', data)
-  // const getJobsImage = data.company.file_name == null ? null : useFetch('GET', 'image/company?file_name='+data.company.file_name, {})
-  // console.log('data.application', data.application)
-  useEffect(() => {
-    // console.log('keys', keys)
-    // console.log('userID', userID)
-    // console.log('data application: ', data)
-  }, []);
 
 	function onDetail(){
 		navigation.navigate('EventDetail', {screen: 'EventDetailIndex', params: {id: data.id,}})
@@ -56,15 +44,6 @@ const Event = ({ data, keys, userID, navigation, }) => {
       <TouchableNativeFeedback onPress={() => onDetail()}>
         <View style={_unjs.mainContainer}>
           <View style={{ flexDirection: "row" }}>
-            {/* <View
-              style={[
-                _unjs.urgentBadge,
-                { backgroundColor: arrStatusColor[data.status].backgroundColor, },
-              ]}>
-              <Text style={[_unjs.urgentBadgeText, {color: arrStatusColor[data.status].color, }]}>
-                {arrStatusColor[data.status].text}
-              </Text>
-            </View> */}
             {
               data.status == "scheduled" ? <Badge.Scheduled />
               : data.status == "on_going" ? <Badge.OnGoing />
@@ -97,9 +76,6 @@ const Event = ({ data, keys, userID, navigation, }) => {
               ellipsizeMode="tail"
               style={_unjs.jobsTitle}>
               {data.name}
-              {/* {data.id} */}
-              {/* {data.company.file_name} */}
-              {/* Doorbell 6 Jam di acara Pernikahan */}
             </Text>
           </View>
           <View
@@ -114,11 +90,9 @@ const Event = ({ data, keys, userID, navigation, }) => {
               color={COLORS.rockBlue}
             />
             <Text style={FONTSTYLES.reg12_rockBlue}>
-              {/* Sabtu, 2 Jan 2023 | Pk. 09.00 */}
               {moment(data.start_date).format(
                 "dddd, DD MMM YYYY | [Pk.] HH.mm"
               )}
-              {/* {moment(data.shift[0].end_date_format).format('dddd, DD MMM YYYY | [Pk.] HH.mm')} */}
             </Text>
           </View>
         </View>
@@ -176,17 +150,7 @@ const Jobs = ({ data, from, keys, userID, navigation, }) => {
   return (
     <View style={_jobs.touchableContainer} key={keys}>
       <TouchableNativeFeedback
-        onPress={() =>
-					navigation.navigate('JobDetail', {screen: 'JobDetailIndex', params: {from: from, id: data.id, userID: userID,}, })
-          // router.push(
-          //   "job-detail/[id]?from=" +
-          //     from +
-          //     "&id=" +
-          //     data.id +
-          //     "&userID=" +
-          //     userID
-          // )
-        }
+        onPress={() => navigation.navigate('JobDetail', {screen: 'JobDetailIndex', params: {from: from, id: data.id, userID: userID,}, })}
       >
         <View style={_jobs.mainContainer}>
 
@@ -227,7 +191,6 @@ const Jobs = ({ data, from, keys, userID, navigation, }) => {
                 style={_jobs.jobsTitle}
               >
                 {data.name}
-                {/* Doorbell 6 Jam di acara Pernikahan */}
               </Text>
               <Badge.Custom 
                 style={{ marginTop: 8, }}
@@ -267,7 +230,6 @@ const Jobs = ({ data, from, keys, userID, navigation, }) => {
                 color={COLORS.rockBlue}
               />
               <Text style={[FONTSTYLES.reg12_rockBlue, { color: COLORS.secondary }]}>
-                {/* Hotel Marriott Surabaya */}
                 {getCity.data.data?.name}
               </Text>
             </View>
@@ -281,7 +243,6 @@ const Jobs = ({ data, from, keys, userID, navigation, }) => {
                 style={[FONTSTYLES.reg12_rockBlue, { color: COLORS.secondary }]}
               >
                 {data.salary_casual_format}
-                {/* Rp. 3.500.000 */}
               </Text>
             </View>
           </View>

@@ -9,9 +9,7 @@ import {
   Image,
 } from "react-native";
 import React, { useEffect, useState } from "react";
-// import { Stack, useRouter, useLocalSearchParams } from "expo-router";
 import Header from "../../components/common/header/header";
-// import { MaterialCommunityIcons } from "@expo/vector-icons";
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { COLORS, FONTS, FONTSTYLES, SIZES } from "../../constants";
@@ -27,11 +25,8 @@ import Lamaran from "./lamaran";
 import Pekerjaan from "./pekerjaan";
 import PencairanGaji from "./pencairan-gaji";
 
-import { useIsFocused } from "@react-navigation/native";
-import { svg_sentIllustration } from "../../assets";
 import useFetch from "../../hook/useFetch";
 import moment from "moment";
-import { formatCurrency } from "../../utils";
 import Base from "../../utils/base";
 
 const Tab = createMaterialTopTabNavigator();
@@ -41,10 +36,6 @@ export default function ApplyDetailIndex(props) {
   const [viewHeight, setViewHeight] = useState(0);
   const [tipeInterview, setTipeInterview] = useState("online");
 	const [arrAllowedTab, setArrAllowedTab] = useState([]);
-
-  // const router = useRouter();
-  // const { id, status, from, urgent } = useLocalSearchParams();
-  const [modalVisible, setModalVisible] = useState(false);
   const [applicationId, setApplicationId] = useState("");
 	const [shiftStartDateMoment, setShiftStartDateMoment] = useState(moment());
 	const [shiftEndDateMoment, setShiftEndDateMoment] = useState(moment());
@@ -104,15 +95,6 @@ export default function ApplyDetailIndex(props) {
           top: 0,
         }}/>
 
-      {/* <ScrollView
-        style={{ backgroundColor: "white", position: "relative" }}
-        stickyHeaderIndices={[0]}> */}
-        {/* <Stack.Screen
-          options={{
-            header: () => null,
-          }}
-        /> */}
-
         <View style={{  }}>
           <Header backButton title={"Detail Lamaran"} navigation={props.navigation}/>
         </View>
@@ -120,8 +102,6 @@ export default function ApplyDetailIndex(props) {
         <View style={styles.secondaryContainer}>
           <View style={styles.section_1}>
             <Text style={styles.applyID}>
-              {/* #ORD{moment(getApplication.data.data?.created_at).format('YYYYMMDDHHMM')} */}
-              {/* #{getApplication.data.data?.id} */}#
               {!getApplication.isLoading && applicationId}
             </Text>
             {
@@ -144,7 +124,6 @@ export default function ApplyDetailIndex(props) {
           <View style={[styles.section_1, { justifyContent: "space-between" }]}>
             <Text style={FONTSTYLES.p_12}>Tanggal / Waktu Melamar</Text>
             <Text style={[FONTSTYLES.med12_black, { color: COLORS.secondary }]}>
-              {/* 12/01/2023 09.00 */}
               {moment(getApplication.data.data?.created_at).format("DD/MM/YYYY [Pk.]HH.mm")}
             </Text>
           </View>
@@ -277,7 +256,6 @@ export default function ApplyDetailIndex(props) {
 					}
 
         </View>
-      {/* </ScrollView> */}
 
       {
 				(getJobs.data.data?.interview[0]?.type == "online" && props.route.params.status == "wait" && getJobs.data.data?.interview[0]?.zoom_url != null) &&
@@ -300,14 +278,11 @@ export default function ApplyDetailIndex(props) {
             elevation: 8,
             gap: 12,
           }}>
-          {/* {status == 'working' && */}
           {
 						getApplication.data.data?.is_available_check_out &&
             <Button
               leftIcon={<MaterialCommunityIcons name="qrcode-scan" size={SIZES.medium}/>}
               title={"Check Out"}
-              // disable={() => getCheckLog.data?.data[1] != null ? true : false}
-              // disable={getApplication.data.data?.is_available_check_out == true && false}
               style={{ height: 30 }}
               onPress={() => props.navigation.navigate('ScanQR', {params: {state: 'check_out', }})}/>
           }
@@ -325,14 +300,6 @@ export default function ApplyDetailIndex(props) {
 						}/>
         </View>
       }
-
-      {/* <Modals
-        title={'Apakah Anda yakin ingin\nmenerima Tawaran?'}
-        titleSmall
-        svg={svg_sentIllustration}
-        visible={modalVisible}
-        onRequestClose={() => setModalVisible(false)}
-        customButton={<ModalCustomButton />} /> */}
     </View>
   );
 }

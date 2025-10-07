@@ -10,11 +10,9 @@ import {
 	KeyboardAvoidingView,
 } from "react-native";
 import React, { useCallback, useEffect, useMemo, useReducer, useState } from "react";
-// import { Stack, useLocalSearchParams, useRouter } from "expo-router";
 import Header from "../../components/common/header/header";
 import { COLORS, FONTSTYLES, SIZES } from "../../constants";
 import { Button, TextField, HeaderResume, } from "../../components";
-// import { FontAwesome5, MaterialIcons } from "@expo/vector-icons";
 import FontAwesome5 from 'react-native-vector-icons/FontAwesome5';
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
@@ -25,7 +23,6 @@ import { element } from "prop-types";
 export default function ResumeSkill(props) {
 
 	const Item = ({ label, checked, index }) => {
-		// Memoize the MaterialIcons component
 		const iconComponent = useMemo(
 			() => (
 				<MaterialIcons
@@ -37,10 +34,9 @@ export default function ResumeSkill(props) {
 			[checked]
 		);
 
-		// Memoize the event handler function
+		
 		const handleSwitchCheck = useCallback(() => {
 			dispatch({ type: "SwitchCheck", index });
-			// dispatch
 		}, [index]);
 
 		return (
@@ -57,10 +53,6 @@ export default function ResumeSkill(props) {
 		);
 	};
 
-	// const router = useRouter();
-	// const { reviewResume, editResume } = useLocalSearchParams();
-	// console.log(getSkill.data.status)
-
 	const [addSkill, setAddSkill] = useState(false);
 	const [postResumeQuery, setPostResumeQuery] = useState();
 
@@ -71,43 +63,24 @@ export default function ResumeSkill(props) {
 	const [title, setTitle] = useState("");
 
 	const reducer = (state, action) => {
-		// console.log('ACTIONTYPE', action.type)
 		switch (action.type) {
 			case "AddList":
 				return [...state, action.payload];
 			case "SwitchCheck": {
-				// console.log(state[action.index].checked)
 				state[action.index].checked = !state[action.index].checked;
 
 				return [...state];
 			}
 			case "SwitchCheckFromAPI": {
-				// console.log('ID 1', action.payload.skill_id)
-				// console.log('', action.payload.skill_id)
-				// const find = state.find((e) => e.skill.id = action.payload.skill_id)
-				// const indexx = state.indexOf(find)
-				// console.log('Checked', find)
-				// find?.checked = true
-				// return [...state]
-
 				for (var state1 of state) {
 					console.log("STATE1", action.payload);
 					if (state1.skill.id == action.payload.skill_id) {
 						state1.checked = true;
 					}
 					state1.id = action.payload.id;
-					// state1.id = action.payload.id
-					// console.log('STATE', state1.skill)
 				}
-				// console.log('STATE_STATE ', state)
 
 				return [...state];
-
-				// console.log('Index', indexx)
-				// find.checked = !find.checked
-				// console.log('SwitchCheck', find)
-				// return [...state, find]
-				// return [...state, action.payload]
 			}
 			default:
 				return state;
@@ -116,20 +89,10 @@ export default function ResumeSkill(props) {
 
 	const [list, dispatch] = useReducer(reducer, []);
 
-	// useEffect(() => {
-	// 	console.log(list)
-	// 	// getArr_Experience()
-	// }, [list])
-
 	useEffect(() => {
 		AsyncStorage.setItem('lastResumePage', 'Skill')
 
 		if (props.route.params.reviewResume) {
-			// const getAsync_arr_skill = JSON.parse(await AsyncStorage.getItem('arr_skill'))
-			// getAsync_arr_skill.forEach(element => {
-			// 	dispatch({type: 'AddList', payload: {element}})
-			// })
-			// console.log('ReviewResume')
 			reviewInit();
 		}
 	}, []);
@@ -138,51 +101,28 @@ export default function ResumeSkill(props) {
 		if (!props.route.params.reviewResume) {
 			getSkill.data.status == "success" &&
 				getSkill.data.data.forEach((element) => {
-					// console.log('E.ID ', element)
 					dispatch({
 						type: "AddList",
 						payload: { id: "", label: element?.name, checked: false, skill: { id: element?.id } },
 					});
 				});
 			props.route.params.editResume && getResume.fetchData();
-			// console.log('Data', getSkill.data)
 		}
 	}, [getSkill.data]);
 
 	const handleNext = async () => {
-		// const selected = list.filter(e => e.checked == true)
-		// const arr_skill = []
-		// selected.forEach(e => {
-		// 	// e.skill != null ? console.log(e.skill) : console.log(e.label)
-		// 	if(e.skill != null){
-		// 		arr_skill.push({
-		// 			"skill" : e.skill
-		// 		})
-		// 	}else{
-		// 		arr_skill.push({
-		// 			"custom_skill" : e.label
-		// 		})
-		// 	}
-		// });
 		var arr = [];
 		for (let skill of list) {
-			// console.log('E.id', skill)
 			if (skill.checked) arr.push(skill);
 		}
 		await AsyncStorage.setItem("arr_skill", JSON.stringify(arr));
 
 		if (props.route.params.reviewResume) {
 			props.navigation.navigate('Resume', {screen : 'Review', params: {}, })
-			// router.replace("/resume/review");
 		} else if (props.route.params.editResume) {
-			// console.log("HandleNextEditResume", arr)
 			var arr_putResume = [];
 			arr.forEach((e) => {
-				// e.skill != null ? console.log(e.skill) : console.log(e.label)
-				// console.log()
 				if (e.skill != null) {
-					// arr_putResume.push({
-					// })
 					arr_putResume.push({
 						id: e.id != null ? e.id : null,
 						skill: e.skill,
@@ -198,25 +138,15 @@ export default function ResumeSkill(props) {
 				arr_skill: arr_putResume,
 			});
 			props.navigation.goBack()
-			// router.back();
 		} else {
 			props.navigation.navigate('Resume', {screen : 'Ktp', params: {}, })
-			// router.push("/resume/ktp");
 		}
 	};
 
 	const reviewInit = async () => {
 		const skillAsync = JSON.parse(await AsyncStorage.getItem("arr_skill"));
-		// console.log("SKILLASYNC", skillAsync)
 		skillAsync.forEach((e) => dispatch({ type: "AddList", payload: e }));
 	};
-
-	// useEffect(() => {
-	// 	// 	if(list != null){
-	// 	// 		reviewInit()
-	// 	// 	}
-	// 	console.log('list', list)
-	// }, [list])
 
 	const dummyList = [{}, {}];
 
@@ -224,7 +154,6 @@ export default function ResumeSkill(props) {
 		getResume.data != [] &&
 			getResume.data.status == "success" &&
 			getResume.data.data.skill.forEach((element) => {
-				// console.log('GETRESUME EFFECT', getResume.data)
 				dispatch({ type: "SwitchCheckFromAPI", payload: element });
 			});
 	}, [getResume.data]);
@@ -240,16 +169,10 @@ export default function ResumeSkill(props) {
 		}
 		else
 			console.log(postResume.data.message)
-			// router.replace("resume/review?editResume=true&refresh=true");
 	}, [postResume.data]);
 
 	return (
 		<View style={{ flex: 1, }}>
-			{/* <Stack.Screen
-				options={{
-					header: () => null,
-				}}
-			/> */}
 			<View style={{ backgroundColor: "white" }}>
 				<Header backButton title={"Pengisian Resume"} navigation={props.navigation}/>
 			</View>
@@ -268,7 +191,6 @@ export default function ResumeSkill(props) {
 							<Item label={item.label} checked={item.checked} index={index} />
 						)}
 						keyExtractor={(item, index) => String(index)}
-						// renderItem={({ item, index }) => <Text>{item}</Text>}
 						ListFooterComponent={
 							addSkill ? null : (
 								<View style={styles.footerItemContainer}>
@@ -287,7 +209,6 @@ export default function ResumeSkill(props) {
 			</View>
 
 			<View style={{ padding: 16, backgroundColor: COLORS.white }}>
-				{/* <Button title={reviewResume ? 'Simpan' : 'Lanjut'} style={{ height: 30 }} onPress={() => reviewResume ? router.back() : router.push('/resume/ktp')} /> */}
 				{
 					addSkill ?
 					<View style={{  }}>

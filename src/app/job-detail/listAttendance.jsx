@@ -1,7 +1,5 @@
 import { Image, StyleSheet, Text, View } from "react-native";
 import { memo, useContext, useEffect, useRef, useState } from "react";
-// import { MaterialCommunityIcons } from "@expo/vector-icons";
-import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 import { COLORS, FONTSTYLES, SIZES } from "../../constants";
 import { useIsFocused } from "@react-navigation/native";
 import { avatar_new, logo } from "../../assets";
@@ -27,20 +25,13 @@ export default function ListAttendance({ onStateChange, data, isLoading, navigat
 
 	const isFocused = useIsFocused();
 
-	const find_dimensions = (layout) => {
-		// const { height } = layout;
-		// setConHeight(height);
-		// onStateChange(height);
-	};
-
 	useEffect(() => {
 		setFilteredData(data)
 	}, [isFocused])
 
 	return isFocused &&
 		<View
-			style={styles.mainContainer}
-			onLayout={(event) => find_dimensions(event.nativeEvent.layout)}>
+			style={styles.mainContainer}>
 
 			{
 				isLoading ?

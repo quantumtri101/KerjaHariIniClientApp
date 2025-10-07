@@ -2,8 +2,6 @@ import { StyleSheet, Text, TouchableOpacity, View } from 'react-native'
 import React, { useEffect, useState } from 'react'
 import { useIsFocused } from '@react-navigation/native';
 import { COLORS, FONTSTYLES, SIZES } from '../../constants';
-import { Skeleton } from "../../components"
-// import { MaterialIcons } from '@expo/vector-icons'
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 import useFetch from '../../hook/useFetch';
 
@@ -84,16 +82,12 @@ export default function InfoPekerjaan({ onStateChange, data, isLoading, navigati
   useEffect(() => {
     setWorkingArea([])
     data?.working_area.map((item, index) => (
-      // console.log('CIty_ID', item.city_id)
       setWorkingArea(prevState => [...prevState, item.city.name])
-      // getCityName(item.city_id)
     ))
   }, [data?.working_area])
 
   useEffect(() => {
     getEducation.refetch()
-		
-		
   }, [data])
 
 	if(isFocused)
@@ -117,7 +111,7 @@ export default function InfoPekerjaan({ onStateChange, data, isLoading, navigati
 					<Text style={[styles.detailTitle, { fontSize: 14, }]}>Job Criteria</Text>
 					{
 						arrCriteria.map((criteria, index) => 
-							<View style={{ flexDirection: 'row', marginTop: 8, }}>
+							<View style={{ flexDirection: 'row', marginTop: 8, }} key={index}>
 								<View style={{ flex: 1/2, }}>
 									<Text style={[styles.detailTitle,]}>{criteria.name}</Text>
 								</View>
@@ -133,7 +127,7 @@ export default function InfoPekerjaan({ onStateChange, data, isLoading, navigati
 					<Text style={[styles.detailTitle, { fontSize: 14, }]}>Kualifikasi</Text>
 					{
 						data.qualification.map((qualification, index) => 
-							<View style={{ flexDirection: 'row', marginTop: 8, }}>
+							<View style={{ flexDirection: 'row', marginTop: 8, }} key={index}>
 								<MaterialIcons name={'check-circle'} size={16} color={COLORS.secondary} />
 								<Text style={[FONTSTYLES.reg10_7373, { marginLeft: 8, }]}>{qualification.name}</Text>
 							</View>
@@ -155,12 +149,10 @@ const styles = StyleSheet.create({
     ...FONTSTYLES.med10_black,
 		fontWeight: 700,
 		fontSize: 12,
-    // marginBottom: 5
   },
   detailText: {
     ...FONTSTYLES.reg10_7373,
     lineHeight: SIZES.large,
-    // marginBottom: SIZES.medium
   },
   kualifikasiTitle: {
     ...FONTSTYLES.med10_black,
@@ -170,7 +162,6 @@ const styles = StyleSheet.create({
 		fontSize: 14,
   },
   kualifikasiItemContainer: {
-    // marginBottom: 5,
     flexDirection: 'row',
     gap: SIZES.small,
     alignItems: 'flex-start'

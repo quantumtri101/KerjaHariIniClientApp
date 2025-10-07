@@ -12,7 +12,6 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { COLORS, FONTS, FONTSTYLES, SIZES } from "../../constants";
 import Header from "../../components/common/header/header";
 import { Badge, Skeleton, TextField } from "../../components";
-// import { useLocalSearchParams, useRouter } from "expo-router";
 import useFetch from "../../hook/useFetch";
 import moment from "moment";
 import "moment/locale/id";
@@ -23,12 +22,6 @@ import Base from "../../utils/base";
 
 export default function ListEvent(props) {
 	var base = new Base()
-	const data = ["Accepted", "Rejected", "Waiting", "Interview", "Working", "Completed"];
-	const preloaddata = ["", "", "", "", "", ""];
-
-	// const router = useRouter();
-	// const { refresh } = useLocalSearchParams();
-	// const getApplication = useFetch("GET", "jobs/application", {});
 	const getEvent = useFetch("GET", 'event?sort=[{"name":"start_date","sort":"desc"}]', {});
 
 	const preloader = () => {
@@ -113,20 +106,6 @@ export default function ListEvent(props) {
 				preloader()
 				:
 				<FlatList
-					// data={
-					// 	getEvent.data?.data?.sort((a, b) => {
-					// 		const statusA = getEventStatus(a.start_date);
-					// 		const statusB = getEventStatus(b.start_date);
-
-					// 		const statusOrder = {
-					// 			"On Going": 1,
-					// 			Scheduled: 2,
-					// 			Done: 3,
-					// 		};
-
-					// 		return statusOrder[statusA] - statusOrder[statusB];
-					// 	})
-					// }
 					data={getEvent.data.data}
 					ListHeaderComponentStyle={{ padding: SIZES.medium }}
 					ListEmptyComponent={() => <Text style={styles.empty}>Tidak ada Event untuk saat ini</Text>}

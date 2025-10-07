@@ -8,12 +8,8 @@ import MaterialIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 import FontAwesome5 from 'react-native-vector-icons/FontAwesome5';
 
 import Home from '../app/(home)/home';
-import ListLamaran from '../app/(home)/listLamaran';
 import ListEvent from '../app/(home)/listEvent';
 import Profile from '../app/(home)/profile';
-import Rekomendasi from '../app/(home)/(rekomendasi)/rekomendasi';
-import SemuaPekerjaan from '../app/(home)/(rekomendasi)/semuaPekerjaan';
-import TawaranPekerjaan from '../app/(home)/(rekomendasi)/tawaranPekerjaan';
 
 
 export default function RoutesHome(props) {
@@ -29,11 +25,6 @@ export default function RoutesHome(props) {
 	return(
 		<IndexTab.Navigator
 			tabBarOptions={{
-				// activeTintColor: theme.colors.colorPrimary,
-				// style: {
-				// 	backgroundColor: theme.colors.gray,
-				// },
-				// inactiveTintColor : theme.colors.gray_dark,
 				labelStyle : {top : -3, fontWeight : 'bold', position : 'relative'},
 			}}
 			options={headerNavBar}>
@@ -49,18 +40,6 @@ export default function RoutesHome(props) {
 				listeners={({navigation, route}) => ({
 					tabPress: (e) => props.navigation.replace('Home', {screen: 'HomeTab', }),
 				})}/>
-
-			{/* <IndexTab.Screen
-				name="RecommendationTab"
-				children={() => <Rekomendasi navigation={props.navigation}/>}
-				options={{
-					headerShown : false,
-					tabBarLabel: 'Rekomendasi',
-					tabBarIcon: ({focused, tintColor}) => <MaterialIcons name='check-circle' color={focused ? COLORS.primary : COLORS.gray} size={22} />,
-				}}
-				listeners={({navigation, route}) => ({
-					tabPress: (e) => props.navigation.replace('Home', {screen: 'RecommendationTab', }),
-				})}/> */}
 
 			<IndexTab.Screen
 				name="ListEventTab"

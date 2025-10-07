@@ -10,13 +10,10 @@ import {
 } from "react-native";
 import {launchCamera, launchImageLibrary} from 'react-native-image-picker';
 import React, { useState, useEffect, useCallback } from "react";
-// import { Stack, useRouter } from "expo-router";
 import { COLORS, SIZES } from "../../constants";
 import { Button, Header, TextField, HeaderBack, } from "../../components/common";
-// import { MaterialIcons } from "@expo/vector-icons";
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 import useFetch from "../../hook/useFetch";
-// import * as ImagePicker from "expo-image-picker";
 import moment from "moment";
 import "moment/locale/id";
 import { LocalSvg } from "react-native-svg/css";
@@ -30,8 +27,6 @@ export default function MyProfile(props) {
   const [phone, setPhone] = useState();
   const [image, setImage] = useState(null);
   const [apiImage, setApiImage] = useState(null);
-
-  // const router = useRouter();
 
   const getProfile = useFetch("GET", "auth/profile", "");
   const postProfile = useFetch(
@@ -47,7 +42,6 @@ export default function MyProfile(props) {
   );
 
   const pickImage = async () => {
-    // No permissions request is necessary for launching the image library
     let result = await launchImageLibrary({
       includeBase64: true,
     });
@@ -87,27 +81,23 @@ export default function MyProfile(props) {
 
   return (
     <View style={{ flex: 1, backgroundColor: COLORS.white, }}>
-      {/* <Stack.Screen
-        options={{
-          header: () => null,
-        }}
-      /> */}
       <View style={{ backgroundColor: "white" }}>
         <Header noInsets backButton title={"Profil"} navigation={props.navigation}/>
       </View>
-      {getProfile.isLoading ? (
-        <View
-          style={{
-            flex: 1,
-            backgroundColor: COLORS.white,
-            alignItems: "center",
-            justifyContent: "center",
-          }}
-        >
-          <ActivityIndicator size={"large"} color={COLORS.primary} />
-        </View>
-      ) : (
-        <>
+      {
+        getProfile.isLoading ?
+          <View
+            style={{
+              flex: 1,
+              backgroundColor: COLORS.white,
+              alignItems: "center",
+              justifyContent: "center",
+            }}
+          >
+            <ActivityIndicator size={"large"} color={COLORS.primary} />
+          </View>
+        :
+        <View>
           <ScrollView
             style={{
               backgroundColor: "white",
@@ -196,8 +186,8 @@ export default function MyProfile(props) {
               <Button title={"Simpan"} onPress={handleButton} />
             )}
           </View>
-        </>
-      )}
+        </View>
+      }
     </View>
   );
 }
@@ -212,7 +202,6 @@ const styles = StyleSheet.create({
   avatarContainer: {
     width: SIZES.xSmall * 10,
     height: SIZES.xSmall * 10,
-    // backgroundColor: COLORS.primary,
     borderRadius: SIZES.xSmall * 10,
   },
   changeAvatarTouchable: {

@@ -1,16 +1,11 @@
 import { Image, StyleSheet, Text, View, ScrollView, FlatList, ActivityIndicator } from 'react-native'
 import React, { useEffect } from 'react'
-// import { Stack, useLocalSearchParams, useRouter } from 'expo-router'
 import { COLORS, FONTS, FONTSTYLES, SIZES } from '../../constants'
 import { Button, Header } from '../../components'
-// import { FontAwesome5 } from '@expo/vector-icons';
-import FontAwesome5 from 'react-native-vector-icons/FontAwesome5';
 import { formatCurrency } from '../../utils'
 import useFetch from '../../hook/useFetch'
 
 export default function PayoutReview(props){
-  // const router = useRouter()
-  // const { amount } = useLocalSearchParams()
   const getResume = useFetch('GET', 'resume', {})
   const getBank = useFetch('GET', 'bank?id=' + getResume.data.data?.bank_id, {}, false)
   const postRequestWithdraw = useFetch('POST', 'request-withdraw', {
@@ -20,12 +15,6 @@ export default function PayoutReview(props){
     "amount": props.route.params.amount,
     "fee": 0
   }, false)
-  // const [bankName, setBankName] = useState()
-  // const list = [
-  //   ['Nama Rekening', 'Nama Rekening'],
-  //   // ['Bank', 'Bank Central Asia'],
-  //   // ['Nomor Rekening', '1231 2132 1231 23']
-  // ]
 
   useEffect(() => {
     getBank.fetchData()
@@ -34,7 +23,6 @@ export default function PayoutReview(props){
   useEffect(() => {
     if (postRequestWithdraw.data.status == 'success') {
 			props.navigation.navigate('Earning', {screen: 'Processing', params: {}})
-      // router.push('/earning/processing')
     }
 		else
       console.log(postRequestWithdraw.data.message)
@@ -43,11 +31,6 @@ export default function PayoutReview(props){
 
   return (
     <View style={{ flex: 1, }}>
-      {/* <Stack.Screen
-        options={{
-          header: () => null
-        }}
-      /> */}
       <View style={{ backgroundColor: 'white' }}>
         <Header backButton title={'Request Penarikan'} navigation={props.navigation}/>
       </View>

@@ -1,12 +1,8 @@
 import { Text, StyleSheet, View, TextInput, TouchableOpacity, Pressable, TouchableNativeFeedback, Platform, } from 'react-native'
 import React, { Component, forwardRef, useEffect, useRef, useState } from 'react'
 import { COLORS, FONTS, FONTSTYLES, SIZES } from '../../constants'
-// import Icon from '@expo/vector-icons/MaterialIcons'
 import Icon from 'react-native-vector-icons/MaterialIcons';
-import { Picker } from '@react-native-picker/picker'
-import { color } from 'react-native-reanimated'
 
-// export default class TextField extends Component {
 const TextField = forwardRef(({
   containerStyle,
   editable,
@@ -39,7 +35,6 @@ const TextField = forwardRef(({
 
   const [focus, setFocus] = useState(false)
   const [showPicker, setShowPicker] = useState(false)
-  // const [value, setValue] = useState('')
   const [visibility, setVisibility] = useState(false)
   const [pickerState, setPickerState] = useState(preSelected == null ? null : preSelected)
   const [pickerStateLabel, setPickerStateLabel] = useState(preSelectedLabel == null ? null : preSelectedLabel)
@@ -55,24 +50,9 @@ const TextField = forwardRef(({
 			setPickerStateLabel(preSelectedLabel)
 	}, [preSelectedLabel, ])
 
-	// useEffect(() => {
-	// 	console.log(pickerState)
-	// }, [pickerState,])
-
   function open() {
-    // pickerRef.current.focus();
     setFocus(true)
     setShowPicker(true)
-  }
-
-  function onPickerValueChange(itemValue) {
-    setPickerState(itemValue)
-    // value(pickerState)
-    // console.log('itemValue', itemValue)
-    const obj = pickerData.filter(item => item['id'] == itemValue)
-    obj.map((key, value) => setPickerStateLabel(key['name']))
-
-		value(itemValue)
   }
 
   function onOptionClicked(selected){
@@ -81,18 +61,10 @@ const TextField = forwardRef(({
     setShowPicker(false)
   }
 
-  function close() {
-    pickerRef.current.blur();
-  }
-
   const blur = () => {
     setFocus(false)
     onBlur()
   }
-
-  // useEffect(() => {
-  //   // value(pickerState)
-  // }, [pickerState])
 
   return (
     <View style={[styles.container, containerStyle]}>
@@ -132,19 +104,6 @@ const TextField = forwardRef(({
             arr_option={pickerData}
             onModalClosed={() => setShowPicker(false)}
             onOptionClicked={(selected) => onOptionClicked(selected)}/>
-          {/* <Picker
-            ref={pickerRef}
-            selectedValue={pickerState}
-            onValueChange={(itemValue) => onPickerValueChange(itemValue)}
-            onBlur={() => setFocus(false)}
-            enabled={editable}
-            style={{ display: 'none' }}
-          >
-            <Picker.Item label={`-` + placeholder + `-`} enabled={false} />
-            {pickerData?.map((item, index) => (
-              <Picker.Item label={item.name} value={item.id} key={index} />
-            ))}
-          </Picker> */}
         </View>
         :
         <View style={[
@@ -181,9 +140,6 @@ const TextField = forwardRef(({
             placeholder={placeholder}
             returnKeyType={(returnKeyType == null ? 'next' : returnKeyType)}
             style={[
-              // styles.TextField,
-              // this.state.focus ? styles._focus : null,
-              // props.error_type !== props.type_input ? styles._error : null,
               multiline && { textAlignVertical: 'top' },
               { flex: 1 }
             ]}
@@ -224,8 +180,6 @@ const styles = StyleSheet.create({
     marginBottom: SIZES.small
   },
   TextField: {
-    // flex: 1,
-    // ...FONTSTYLES.TextField,
     paddingHorizontal: SIZES.small,
     paddingVertical: Platform.OS == 'ios' ? SIZES.xSmall : 0,
     borderWidth: 1,
@@ -233,7 +187,6 @@ const styles = StyleSheet.create({
     borderColor: COLORS.gray,
     backgroundColor: COLORS.white,
     overflow: 'hidden',
-    // minHeight: 48
   },
   _search: {
     borderColor: COLORS.lightWhite2
@@ -261,8 +214,6 @@ const styles = StyleSheet.create({
     borderColor: COLORS.gray
   },
   pickerText: {
-    // ...FONTSTYLES.TextField,
-    // fontSize: SIZES.medium,
     flex: 1, paddingHorizontal: SIZES.medium, paddingVertical: SIZES.small,
     color: COLORS.gray
   }

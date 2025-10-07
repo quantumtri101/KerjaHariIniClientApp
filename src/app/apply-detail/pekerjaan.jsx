@@ -2,7 +2,6 @@ import { StyleSheet, Text, TouchableNativeFeedback, TouchableOpacity, View } fro
 import React, { useEffect, useState } from 'react'
 import { useIsFocused } from '@react-navigation/native';
 import { COLORS, FONTSTYLES, SIZES } from '../../constants';
-// import { MaterialIcons, MaterialCommunityIcons } from '@expo/vector-icons'
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 import moment from 'moment';
@@ -21,8 +20,6 @@ export default function InfoPekerjaan(props) {
   ]
   const isFocused = useIsFocused();
   const [isExpanded, setIsExpanded] = useState(false);
-
-
 
   const list = [
     ['Jadwal Briefing', 'Selasa, 2 Juni 2022 Pk. 09.00'],
@@ -132,7 +129,6 @@ export default function InfoPekerjaan(props) {
 
 const styles = StyleSheet.create({
   mainContainer: {
-    // backgroundColor: COLORS.lightWhite,
     paddingHorizontal: SIZES.medium,
     paddingVertical: SIZES.large
   },

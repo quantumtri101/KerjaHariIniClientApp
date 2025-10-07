@@ -1,23 +1,14 @@
 import { Image, StyleSheet, Text, View } from "react-native";
 import { useContext, useEffect, useState } from "react";
-// import { MaterialCommunityIcons } from "@expo/vector-icons";
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 import { COLORS, FONTSTYLES, SIZES } from "../../constants";
 import { useIsFocused } from "@react-navigation/native";
-import { avatar_new, logo } from "../../assets";
-import { Badge } from "../../components";
 import ListApplicantItem from "../../components/job-detail/ListApplicantsItem";
 
 export default function ListApproval({ onStateChange, data, isLoading, navigation, }) {
 	const [conHeight, setConHeight] = useState(0);
 
 	const isFocused = useIsFocused();
-
-	const find_dimensions = (layout) => {
-		// const { x, y, width, height } = layout;
-		// setConHeight(height);
-		// onStateChange(height);
-	};
 
 	const ListHeader = ({ value, total, subject }) => {
 		return (
@@ -47,8 +38,7 @@ export default function ListApproval({ onStateChange, data, isLoading, navigatio
 
 	return isFocused &&
 		<View
-			style={[styles.mainContainer, { minHeight: conHeight }]}
-			onLayout={(event) => find_dimensions(event.nativeEvent.layout)}>
+			style={[styles.mainContainer, { minHeight: conHeight }]}>
 
 			<View style={{ flexDirection: "row", paddingHorizontal: SIZES.medium, gap: SIZES.medium }}>
 				<ListHeader

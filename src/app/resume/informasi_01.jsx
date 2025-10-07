@@ -9,13 +9,10 @@ import {
 	View,
 } from "react-native";
 import React, { useEffect, useRef, useState } from "react";
-// import { Stack, useLocalSearchParams, useRouter } from "expo-router";
 import Header from "../../components/common/header/header";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { COLORS, FONTSTYLES, SIZES } from "../../constants";
 import { Button, TextField, HeaderResume } from "../../components";
 import DateTimePicker from "@react-native-community/datetimepicker";
-import { isEighteenOrOlder } from "../../utils";
 import useFetch from "../../hook/useFetch";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import moment from "moment";
@@ -25,8 +22,6 @@ import {
 } from "react-native-autocomplete-dropdown";
 
 export default function Informasi01(props) {
-	// const router = useRouter();
-	// const { reviewResume, editResume } = useLocalSearchParams();
 	const getData = useFetch("GET", "auth/profile", {});
 	const getCity = useFetch("GET", "city/all", {});
 	const getResume = useFetch("GET", "resume", {}, false);
@@ -68,8 +63,6 @@ export default function Informasi01(props) {
 	);
 
 	const collectData = async () => {
-		// let cityLabel = getCity.data.data.filter((e) => e.id == kota);
-		// console.log("cityLabel", cityLabel[0].name);
 		data = {
 			name: nama,
 			phone: noHP,
@@ -85,13 +78,10 @@ export default function Informasi01(props) {
 
 		if (props.route.params.reviewResume) {
 			props.navigation.navigate('Resume', {screen : 'Review', params: {}, })
-			// router.replace("/resume/review");
 		} else if (props.route.params.editResume) {
-			// console.log(getResume.data.data?.id)
 			postResume.fetchData();
 		} else {
 			props.navigation.navigate('Resume', {screen : 'Informasi02', params: {}, })
-			// router.push("/resume/informasi_02");
 		}
 	};
 
@@ -151,14 +141,12 @@ export default function Informasi01(props) {
 	}, [props.route.params.reviewResume]);
 
 	useEffect(() => {
-		// console.log(postResume.data)
 		if(postResume.data.status == "success"){
 			props.navigation.goBack()
 			props.route.params.onRefresh()
 		}
 		else
 			console.log(postResume.data.message)
-			// router.replace("resume/review?editResume=true&refresh=true");
 	}, [postResume.data]);
 
 	useEffect(() => {
@@ -169,17 +157,7 @@ export default function Informasi01(props) {
 		setAutoCompleteSuggestList(citySuggest);
 	}, [getCity.data]);
 
-	// useEffect(() => {
-	//   console.log('PostStatus', postData.data.status)
-	// }, [postData.data])
-
-	// useEffect(() => {
-	//   // return (() => { })
-	// }, [alamat, kota])
-
 	useEffect(() => {
-		// console.log("reviewResume", reviewResume);
-		// console.log("editResume", editResume);
 		props.route.params.editResume && getResume.fetchData();
 		AsyncStorage.setItem('lastResumePage', 'Informasi01')
 	}, []);
@@ -193,11 +171,6 @@ export default function Informasi01(props) {
 
 	return (
 		<AutocompleteDropdownContextProvider>
-			{/* <Stack.Screen
-				options={{
-					header: () => null,
-				}}
-			/> */}
 			<View style={{ backgroundColor: "white" }}>
 				<Header backButton title={props.route.params.editResume ? "Edit Resume" : "Pengisian Resume"} navigation={props.navigation}/>
 			</View>
@@ -263,18 +236,6 @@ export default function Informasi01(props) {
 							error={alamatError}
 							errorMessage={"Alamat tidak boleh kosong"}
 						/>
-						{/* <TextField
-              picker
-              pickerData={getCity.data.data}
-              label={"Kota Tinggal"}
-              placeholder={"Pilih Kota"}
-              required
-              value={(v) => setKota(v)}
-              error={kotaError}
-              errorMessage={"Kota tidak boleh kosong"}
-              preSelected={kota}
-              preSelectedLabel={preSelectedLabelCity}
-            /> */}
 						<View style={{ paddingBottom: SIZES.small }}>
 							<Text style={[FONTSTYLES.inputLabel, { marginBottom: SIZES.xSmall / 2 }]}>
 								Kota Tinggal
@@ -313,7 +274,6 @@ export default function Informasi01(props) {
 								onChange={(e, v) => handleDatePicker(e, v)}
 							/>
 						}
-						{/* <TextField label={'Surat Lamaran'} required keyboardType={'default'} placeholder={'Isi Surat Lamaran'} multiline numberOfLines={10}/> */}
 					</ScrollView>
 					<View style={{ padding: 16, backgroundColor: COLORS.white }}>
 						{postResume.isLoading ? (
@@ -325,7 +285,6 @@ export default function Informasi01(props) {
 								onPress={() => handleNextButton()}
 							/>
 						)}
-						{/* <Button title={reviewResume ? 'Simpan' : 'Lanjut'} style={{ height: 30 }} onPress={() => {}} /> */}
 					</View>
 				</>
 			)}
@@ -350,7 +309,6 @@ const styles = StyleSheet.create({
 	},
 	TextField: {
 		flex: 1,
-		// ...FONTSTYLES.TextField,
 		paddingHorizontal: SIZES.medium,
 		paddingVertical: SIZES.small,
 		borderWidth: 1,
